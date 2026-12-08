@@ -38,6 +38,11 @@ const strings = {
     viewOriginalTrace: 'Ver traza original en Langfuse',
     modelCalls: 'Llamadas al modelo',
     close: 'Cerrar',
+    architectureTitle: 'Arquitectura',
+    architectureLangfuse: 'Langfuse registra cada etapa: input, output, latencia y tokens',
+    decisionsTitle: 'Decisiones técnicas',
+    limitationsTitle: 'Limitaciones conocidas',
+    limitationsBody: 'TODO-after-export',
   },
   en: {
     navTitle: 'Contract Analyzer',
@@ -74,6 +79,11 @@ const strings = {
     viewOriginalTrace: 'View original trace in Langfuse',
     modelCalls: 'Model calls',
     close: 'Close',
+    architectureTitle: 'Architecture',
+    architectureLangfuse: 'Langfuse records every stage: input, output, latency and tokens',
+    decisionsTitle: 'Technical decisions',
+    limitationsTitle: 'Known limitations',
+    limitationsBody: 'TODO-after-export',
   },
 }
 

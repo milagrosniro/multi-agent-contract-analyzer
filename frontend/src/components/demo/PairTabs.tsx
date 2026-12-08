@@ -11,7 +11,7 @@ interface Props {
 export function PairTabs({ pairs, activeId, onSelect }: Props) {
   const { lang, t } = useLang()
   return (
-    <div role="tablist" className="flex flex-wrap gap-2">
+    <div role="tablist" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
       {PAIR_IDS.map((id, index) => {
         const pair = pairs[id]
         const active = id === activeId
