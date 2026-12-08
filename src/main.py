@@ -48,6 +48,16 @@ def run_stages(langfuse, tracing_handler, original_path: str, amendment_path: st
 
 def run_pipeline(original_path: str, amendment_path: str) -> ContractChangeOutput:
     """Parsea ambas imágenes, arma el mapa contextual y extrae los cambios."""
+    return run_pipeline_with_trace(original_path, amendment_path)[0]
+
+
+def run_pipeline_with_trace(
+    original_path: str, amendment_path: str, publish: bool = False
+) -> tuple[ContractChangeOutput, str | None]:
+    """Igual que run_pipeline, pero devuelve también el id de la traza de Langfuse.
+
+    Con publish=True la traza queda pública (la usa el script que exporta la demo web).
+    """
     # Valida las dos imágenes antes de la primera llamada paga a la API
     validate_image(original_path)
     validate_image(amendment_path)
@@ -60,6 +70,9 @@ def run_pipeline(original_path: str, amendment_path: str) -> ContractChangeOutpu
         name="contract-analysis",
         input={"original_path": original_path, "amendment_path": amendment_path},
     ) as root_span:
+        trace_id = langfuse.get_current_trace_id()
+        if publish:
+            langfuse.set_current_trace_as_public()
         try:
             result = run_stages(langfuse, tracing_handler, original_path, amendment_path)
         except (ImageParsingError, AgentError, EnvironmentError) as e:
@@ -71,7 +84,7 @@ def run_pipeline(original_path: str, amendment_path: str) -> ContractChangeOutpu
             metadata={"sections_changed": len(result.sections_changed)},
         )
 
-    return result
+    return result, trace_id
 
 
 def main() -> int:

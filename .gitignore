@@ -19,3 +19,4 @@ PROGRESO.md
 CLAUDE.md
 
 .superpowers/
+.pytest_cache/
