@@ -3,9 +3,13 @@ import { PAIR_IDS, loadPair } from '../../data'
 import { useLang } from '../../i18n'
 import { usePlayback } from '../../lib/playback'
 import type { PairData } from '../../types'
+import { ExpectedVsDetected } from './ExpectedVsDetected'
 import { ImagePair } from './ImagePair'
+import { JsonPanel } from './JsonPanel'
 import { PairTabs } from './PairTabs'
+import { StageDetail } from './StageDetail'
 import { Stepper } from './Stepper'
+import { TraceWaterfall } from './TraceWaterfall'
 
 export function Demo() {
   const { t } = useLang()
@@ -28,6 +32,10 @@ export function Demo() {
 
   const pair = pairs[activeId]
   const { elapsedMs, finished, playing, play } = usePlayback(pair?.trace.total_latency_ms ?? 0, activeId)
+  const [selectedStage, setSelectedStage] = useState<string | null>(null)
+  const stage = pair?.trace.spans.find((s) => s.name === selectedStage)
+
+  useEffect(() => setSelectedStage(null), [activeId])
 
   return (
     <section id="demo" className="mx-auto max-w-5xl px-4 py-10">
@@ -52,9 +60,26 @@ export function Demo() {
               ▶ {playing ? t('restart') : t('analyze')}
             </button>
             <div className="mt-4">
-              <Stepper spans={pair.trace.spans} elapsedMs={elapsedMs} finished={finished} />
+              <Stepper
+                spans={pair.trace.spans}
+                elapsedMs={elapsedMs}
+                finished={finished}
+                onSelect={setSelectedStage}
+              />
             </div>
           </div>
+
+          {stage && <StageDetail stage={stage} onClose={() => setSelectedStage(null)} />}
+
+          {finished && (
+            <>
+              <div className="grid gap-6 lg:grid-cols-2">
+                <JsonPanel result={pair.result} />
+                <TraceWaterfall trace={pair.trace} selected={selectedStage} onSelect={setSelectedStage} />
+              </div>
+              <ExpectedVsDetected pair={pair} />
+            </>
+          )}
         </div>
       )}
     </section>
