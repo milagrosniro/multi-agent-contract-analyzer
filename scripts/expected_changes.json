@@ -1,0 +1,66 @@
+{
+  "1": {
+    "title": { "es": "Licencia de Software", "en": "Software License" },
+    "complexity": "complex",
+    "es": [
+      "Cláusula 1 (Otorgamiento): elimina \"intransferible\" y \"únicamente para fines internos de la empresa\" pasa a \"para operaciones internas de negocio\" (no figura en el documento oficial)",
+      "Cláusula 2 (Plazo): 12 meses → 24 meses",
+      "Cláusula 3 (Pago): USD 12.000 anuales → USD 15.000 anuales",
+      "Cláusula 4 (Soporte): correo electrónico → correo electrónico y chat",
+      "Cláusula 5 (Terminación): preaviso de 30 días → 60 días",
+      "Cláusula 7 (Protección de Datos): agregada, el Licenciante debe cumplir la normativa de protección de datos"
+    ],
+    "en": [
+      "Clause 1 (Grant): removes \"non-transferable\" and \"solely for the company's internal purposes\" becomes \"for internal business operations\" (not listed in the official document)",
+      "Clause 2 (Term): 12 months → 24 months",
+      "Clause 3 (Payment): USD 12,000 per year → USD 15,000 per year",
+      "Clause 4 (Support): email → email and chat",
+      "Clause 5 (Termination): 30 days' notice → 60 days",
+      "Clause 7 (Data Protection): added, the Licensor must comply with data protection regulations"
+    ]
+  },
+  "2": {
+    "title": { "es": "Servicios de Consultoría", "en": "Consulting Services" },
+    "complexity": "complex",
+    "es": [
+      "Cláusula 1 (Alcance del Servicio): suma \"y análisis regulatorio\" a la expansión de proyectos de energía renovable",
+      "Cláusula 2 (Duración): 6 meses → 9 meses",
+      "Cláusula 3 (Honorarios): USD 8.000 mensuales → USD 9.500 mensuales",
+      "Cláusula 4 (Entregables): reportes mensuales → reportes quincenales",
+      "Cláusula 7 (Propiedad Intelectual): agregada, los entregables pasan a ser del Cliente tras el pago final"
+    ],
+    "en": [
+      "Clause 1 (Scope of Service): adds \"and regulatory analysis\" to the renewable energy project expansion",
+      "Clause 2 (Duration): 6 months → 9 months",
+      "Clause 3 (Fees): USD 8,000 per month → USD 9,500 per month",
+      "Clause 4 (Deliverables): monthly reports → biweekly reports",
+      "Clause 7 (Intellectual Property): added, deliverables become the Client's property after the final payment"
+    ]
+  },
+  "3": {
+    "title": { "es": "Servicio SaaS", "en": "SaaS Service" },
+    "complexity": "complex",
+    "es": [
+      "Cláusula 3 (Precio): USD 1.200 mensuales → USD 1.250 mensuales",
+      "Cláusula 4 (Disponibilidad del Servicio): 99,5% → 99,9%",
+      "Cláusula 5 (Soporte): correo electrónico → correo electrónico y sistema de tickets en línea"
+    ],
+    "en": [
+      "Clause 3 (Price): USD 1,200 per month → USD 1,250 per month",
+      "Clause 4 (Service Availability): 99.5% → 99.9%",
+      "Clause 5 (Support): email → email and online ticketing system"
+    ]
+  },
+  "4": {
+    "title": { "es": "Servicios de Mantenimiento", "en": "Maintenance Services" },
+    "complexity": "simple",
+    "es": [
+      "Cláusula 3 (Honorarios): monto USD 2.500 → USD 2.800",
+      "Cláusula 3 (Honorarios): vencimiento día 10 → día 5"
+    ],
+    "en": [
+      "Clause 3 (Fees): amount USD 2,500 → USD 2,800",
+      "Clause 3 (Fees): due date day 10 → day 5"
+    ]
+  }
+}
