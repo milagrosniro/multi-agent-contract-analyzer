@@ -1,0 +1,43 @@
+{
+  "id": "pair-4",
+  "title": { "es": "Servicios de Mantenimiento", "en": "Maintenance Services" },
+  "complexity": "simple",
+  "images": {
+    "original": "/data/img/documento_4__original.png",
+    "amendment": "/data/img/documento_4__enmienda.png"
+  },
+  "result": {
+    "sections_changed": ["3. Honorarios"],
+    "topics_touched": ["precio", "vencimiento"],
+    "summary_of_the_change": "Cláusula 3: la tarifa mensual cambia de USD 2.500 a USD 2.800 y el vencimiento cambia del día 10 al día 5 de cada mes."
+  },
+  "expected_changes": {
+    "es": ["Cláusula 3 (Honorarios): monto USD 2.500 → USD 2.800", "Cláusula 3 (Honorarios): vencimiento día 10 → día 5"],
+    "en": ["Clause 3 (Fees): amount USD 2,500 → USD 2,800", "Clause 3 (Fees): due date day 10 → day 5"]
+  },
+  "trace": {
+    "trace_id": "fixture-trace",
+    "public_url": "https://cloud.langfuse.com/project/demo/traces/fixture-trace",
+    "total_latency_ms": 8000,
+    "total_tokens": 4916,
+    "spans": [
+      { "name": "parse_original_contract", "type": "SPAN", "start_ms": 0, "end_ms": 2400,
+        "input": { "path": "documento_4__original.png" }, "output": "CONTRATO DE SERVICIOS DE MANTENIMIENTO\n1. Objeto...",
+        "model": "gpt-4o", "tokens": { "input": 1200, "output": 250, "total": 1450 },
+        "children": [{ "name": "vision_transcription", "model": "gpt-4o", "tokens": { "input": 1200, "output": 250, "total": 1450 }, "start_ms": 10, "end_ms": 2390 }] },
+      { "name": "parse_amendment_contract", "type": "SPAN", "start_ms": 2400, "end_ms": 4700,
+        "input": { "path": "documento_4__enmienda.png" }, "output": "ENMIENDA AL CONTRATO DE SERVICIOS DE MANTENIMIENTO\n1. Objeto...",
+        "model": "gpt-4o", "tokens": { "input": 1180, "output": 240, "total": 1420 },
+        "children": [{ "name": "vision_transcription", "model": "gpt-4o", "tokens": { "input": 1180, "output": 240, "total": 1420 }, "start_ms": 2410, "end_ms": 4690 }] },
+      { "name": "contextualization_agent", "type": "AGENT", "start_ms": 4700, "end_ms": 6100,
+        "input": { "original_text": "...", "amendment_text": "..." }, "output": "MAPA DE ESTRUCTURA\n1. Objeto <-> 1. Objeto\nBLOQUES A REVISAR: 3. Honorarios",
+        "model": "gpt-4o", "tokens": { "input": 800, "output": 180, "total": 980 },
+        "children": [{ "name": "ChatOpenAI", "model": "gpt-4o", "tokens": { "input": 800, "output": 180, "total": 980 }, "start_ms": 4720, "end_ms": 6080 }] },
+      { "name": "extraction_agent", "type": "AGENT", "start_ms": 6100, "end_ms": 8000,
+        "input": { "context_map": "MAPA DE ESTRUCTURA..." }, "output": { "sections_changed": ["3. Honorarios"] },
+        "model": "gpt-4o", "tokens": { "input": 950, "output": 116, "total": 1066 },
+        "children": [{ "name": "ChatOpenAI", "model": "gpt-4o", "tokens": { "input": 950, "output": 116, "total": 1066 }, "start_ms": 6120, "end_ms": 7980 }] }
+    ]
+  },
+  "generated_at": "2026-12-08T10:00:00+00:00"
+}
