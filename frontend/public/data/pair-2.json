@@ -43,16 +43,16 @@
     ]
   },
   "trace": {
-    "trace_id": "a81a7d56d6fce77e7967505ae3a44182",
-    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/a81a7d56d6fce77e7967505ae3a44182",
-    "total_latency_ms": 9471,
+    "trace_id": "a54db84f9bf10715c2d398a44e8fc994",
+    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/a54db84f9bf10715c2d398a44e8fc994",
+    "total_latency_ms": 9668,
     "total_tokens": 5370,
     "spans": [
       {
         "name": "parse_original_contract",
         "type": "SPAN",
         "start_ms": 1,
-        "end_ms": 2093,
+        "end_ms": 2349,
         "input": {
           "path": "documento_2__original.png"
         },
@@ -72,16 +72,16 @@
               "output": 176,
               "total": 1371
             },
-            "start_ms": 7,
-            "end_ms": 2093
+            "start_ms": 4,
+            "end_ms": 2348
           }
         ]
       },
       {
         "name": "parse_amendment_contract",
         "type": "SPAN",
-        "start_ms": 2094,
-        "end_ms": 4040,
+        "start_ms": 2349,
+        "end_ms": 4565,
         "input": {
           "path": "documento_2__enmienda.png"
         },
@@ -101,16 +101,16 @@
               "output": 223,
               "total": 1418
             },
-            "start_ms": 2099,
-            "end_ms": 4039
+            "start_ms": 2353,
+            "end_ms": 4565
           }
         ]
       },
       {
         "name": "contextualization_agent",
         "type": "AGENT",
-        "start_ms": 4040,
-        "end_ms": 7614,
+        "start_ms": 4565,
+        "end_ms": 7921,
         "input": {
           "original_text": "CONTRATO DE SERVICIOS DE CONSULTORÍA\n\nEste contrato se celebra el 10 de enero de 2024 entre Orion Consulting Group (\"Consultor\") y GreenWave Energía S.A. (\"Cliente\").\n\n1. Alcance del Servicio\nEl Consultor brindará servicios de consultoría estratégica relacionados con la expansión de proyectos de energía renovable.\n\n2. Duración\nEl servicio tendrá una duración de 6 meses.\n\n3. Honorarios\nEl Cliente pagará al Consultor una tarifa mensual de USD 8.000.\n\n4. Entregables\nEl Consultor entregará reportes mensuales de avance y un informe final con recomendaciones estratégicas.\n\n5. Confidencialidad\nToda la información intercambiada durante el proyecto será considerada confidencial.\n\n6. Legislación Aplicable\nEste contrato se regirá por las leyes del Estado de California.",
           "amendment_text": "CONTRATO DE SERVICIOS DE CONSULTORÍA – ENMIENDA\n\nLa presente enmienda modifica el contrato celebrado el 10 de enero de 2024 entre Orion Consulting Group (\"Consultor\") y GreenWave Energía S.A. (\"Cliente\").\n\n1. Alcance del Servicio\nEl Consultor brindará servicios de consultoría estratégica relacionados con la expansión de proyectos de energía renovable y análisis regulatorio.\n\n2. Duración\nEl servicio tendrá una duración de 9 meses.\n\n3. Honorarios\nEl Cliente pagará al Consultor una tarifa mensual de USD 9.500.\n\n4. Entregables\nEl Consultor entregará reportes quincenales de avance y un informe final con recomendaciones estratégicas.\n\n5. Confidencialidad\nToda la información intercambiada durante el proyecto será considerada confidencial.\n\n6. Legislación Aplicable\nEste contrato se regirá por las leyes del Estado de California.\n\n7. Propiedad Intelectual\nTodos los entregables producidos durante el proyecto pasarán a ser propiedad del Cliente una vez realizado el pago final."
@@ -131,16 +131,16 @@
               "output": 400,
               "total": 1040
             },
-            "start_ms": 4047,
-            "end_ms": 7611
+            "start_ms": 4570,
+            "end_ms": 7920
           }
         ]
       },
       {
         "name": "extraction_agent",
         "type": "AGENT",
-        "start_ms": 7614,
-        "end_ms": 9470,
+        "start_ms": 7922,
+        "end_ms": 9668,
         "input": {
           "context_map": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Servicios de Consultoría\n   - Partes: Orion Consulting Group (\"Consultor\") y GreenWave Energía S.A. (\"Cliente\")\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Alcance del Servicio] <-> [1. Alcance del Servicio] | propósito: Definir los servicios que el Consultor brindará.\n   - [2. Duración] <-> [2. Duración] | propósito: Establecer el periodo de tiempo del servicio.\n   - [3. Honorarios] <-> [3. Honorarios] | propósito: Determinar la tarifa mensual que el Cliente pagará al Consultor.\n   - [4. Entregables] <-> [4. Entregables] | propósito: Describir los reportes e informes que el Consultor debe entregar.\n   - [5. Confidencialidad] <-> [5. Confidencialidad] | propósito: Asegurar la confidencialidad de la información intercambiada.\n   - [6. Legislación Aplicable] <-> [6. Legislación Aplicable] | propósito: Indicar las leyes que regirán el contrato.\n   - (no existe) <-> [7. Propiedad Intelectual] | propósito: Establecer la propiedad de los entregables tras el pago final.\n\n3. BLOQUES A REVISAR:\n   - [1. Alcance del Servicio] <-> [1. Alcance del Servicio]\n   - [2. Duración] <-> [2. Duración]\n   - [3. Honorarios] <-> [3. Honorarios]\n   - [4. Entregables] <-> [4. Entregables]\n   - (no existe) <-> [7. Propiedad Intelectual]"
         },
@@ -176,12 +176,12 @@
               "output": 180,
               "total": 1541
             },
-            "start_ms": 7622,
-            "end_ms": 9468
+            "start_ms": 7929,
+            "end_ms": 9667
           }
         ]
       }
     ]
   },
-  "generated_at": "2026-12-22T11:01:49.229727+00:00"
+  "generated_at": "2026-12-22T11:52:10.200190+00:00"
 }

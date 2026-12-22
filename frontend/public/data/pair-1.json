@@ -26,7 +26,7 @@
       "terminacion",
       "proteccion de datos"
     ],
-    "summary_of_the_change": "Cláusula 1: se elimina 'e intransferible' y 'únicamente para fines internos de la empresa' -> se modifica a 'para operaciones internas de negocio'. Cláusula 2: el plazo pasa de 12 meses a 24 meses. Cláusula 3: el monto de la tarifa anual de licencia pasa de USD 12.000 a USD 15.000. Cláusula 4: se añade 'y chat' al soporte técnico. Cláusula 5: el aviso de terminación pasa de 30 días a 60 días. Cláusula 7: se añade un compromiso de cumplimiento con normativas de protección de datos."
+    "summary_of_the_change": "Cláusula 1: se modifica el uso permitido del software de 'únicamente para fines internos de la empresa' a 'para operaciones internas de negocio'. Cláusula 2: el plazo del contrato se extiende de 12 meses a 24 meses. Cláusula 3: la tarifa anual de licencia se incrementa de USD 12.000 a USD 15.000. Cláusula 4: se añade el soporte técnico vía chat además de correo electrónico. Cláusula 5: el aviso de terminación anticipada cambia de 30 días a 60 días. Cláusula 7: se añade un compromiso del Licenciante para cumplir con las normativas de protección de datos."
   },
   "expected_changes": {
     "es": [
@@ -47,16 +47,16 @@
     ]
   },
   "trace": {
-    "trace_id": "463ecaffd4cc8ee1b6cdb7ff4ad3fae2",
-    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/463ecaffd4cc8ee1b6cdb7ff4ad3fae2",
-    "total_latency_ms": 11831,
-    "total_tokens": 5816,
+    "trace_id": "ebb698913a4357e02c474be195699252",
+    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/ebb698913a4357e02c474be195699252",
+    "total_latency_ms": 13329,
+    "total_tokens": 5854,
     "spans": [
       {
         "name": "parse_original_contract",
         "type": "SPAN",
-        "start_ms": 1,
-        "end_ms": 3487,
+        "start_ms": 0,
+        "end_ms": 3228,
         "input": {
           "path": "documento_1__original.png"
         },
@@ -76,16 +76,16 @@
               "output": 253,
               "total": 1448
             },
-            "start_ms": 320,
-            "end_ms": 3487
+            "start_ms": 238,
+            "end_ms": 3228
           }
         ]
       },
       {
         "name": "parse_amendment_contract",
         "type": "SPAN",
-        "start_ms": 3487,
-        "end_ms": 6236,
+        "start_ms": 3228,
+        "end_ms": 7584,
         "input": {
           "path": "documento_1__enmienda.png"
         },
@@ -105,26 +105,26 @@
               "output": 293,
               "total": 1488
             },
-            "start_ms": 3493,
-            "end_ms": 6236
+            "start_ms": 3232,
+            "end_ms": 7584
           }
         ]
       },
       {
         "name": "contextualization_agent",
         "type": "AGENT",
-        "start_ms": 6236,
-        "end_ms": 9499,
+        "start_ms": 7584,
+        "end_ms": 11055,
         "input": {
           "original_text": "CONTRATO DE LICENCIA DE SOFTWARE\n\nEl presente Contrato de Licencia de Software (\"Contrato\") se celebra el 1 de marzo de 2024 entre TechNova S.A. (\"Licenciante\") y DataBridge Soluciones S.R.L. (\"Licenciatario\").\n\n1. Otorgamiento de Licencia\nEl Licenciante otorga al Licenciatario una licencia no exclusiva e intransferible para utilizar el software denominado \"NovaAnalytics\" únicamente para fines internos de la empresa.\n\n2. Plazo\nEl presente contrato tendrá una duración de 12 meses a partir de la fecha de firma.\n\n3. Pago\nEl Licenciatario se compromete a pagar al Licenciante una tarifa anual de licencia de USD 12.000, pagadera dentro de los 30 días posteriores a la recepción de la factura.\n\n4. Soporte\nEl Licenciante brindará soporte técnico vía correo electrónico durante horario laboral.\n\n5. Terminación\nCualquiera de las partes podrá rescindir el contrato mediante notificación escrita con 30 días de anticipación.\n\n6. Confidencialidad\nAmbas partes acuerdan mantener la confidencialidad de toda la información propietaria intercambiada durante la vigencia del contrato.",
           "amendment_text": "CONTRATO DE LICENCIA DE SOFTWARE – ENMIENDA\n\nLa presente enmienda modifica el Contrato de Licencia de Software celebrado el 1 de marzo de 2024 entre TechNova S.A. (\"Licenciante\") y DataBridge Soluciones S.R.L. (\"Licenciatario\").\n\n1. Otorgamiento de Licencia\nEl Licenciante otorga al Licenciatario una licencia no exclusiva para utilizar el software denominado \"NovaAnalytics\" para operaciones internas de negocio.\n\n2. Plazo\nEl presente contrato tendrá una duración de 24 meses a partir de la fecha de firma.\n\n3. Pago\nEl Licenciatario se compromete a pagar al Licenciante una tarifa anual de licencia de USD 15.000, pagadera dentro de los 30 días posteriores a la recepción de la factura.\n\n4. Soporte\nEl Licenciante brindará soporte técnico vía correo electrónico y chat durante horario laboral.\n\n5. Terminación\nCualquiera de las partes podrá rescindir el contrato mediante notificación escrita con 60 días de anticipación.\n\n6. Confidencialidad\nAmbas partes acuerdan mantener la confidencialidad de toda la información propietaria intercambiada durante la vigencia del contrato.\n\n7. Protección de Datos\nEl Licenciante se compromete a cumplir con las normativas aplicables en materia de protección de datos en relación con la información del Licenciatario."
         },
-        "output": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Licencia de Software\n   - Partes: TechNova S.A. (Licenciante) y DataBridge Soluciones S.R.L. (Licenciatario)\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia] | propósito: Definir el alcance de la licencia otorgada.\n   - [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   - [3. Pago] <-> [3. Pago] | propósito: Detallar las condiciones de pago de la licencia.\n   - [4. Soporte] <-> [4. Soporte] | propósito: Describir el soporte técnico ofrecido.\n   - [5. Terminación] <-> [5. Terminación] | propósito: Especificar las condiciones para la rescisión del contrato.\n   - [6. Confidencialidad] <-> [6. Confidencialidad] | propósito: Asegurar la confidencialidad de la información intercambiada.\n   - (no existe) <-> [7. Protección de Datos] | propósito: Compromiso con la normativa de protección de datos.\n\n3. BLOQUES A REVISAR:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia]\n   - [2. Plazo] <-> [2. Plazo]\n   - [3. Pago] <-> [3. Pago]\n   - [4. Soporte] <-> [4. Soporte]\n   - [5. Terminación] <-> [5. Terminación]",
+        "output": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Licencia de Software\n   - Partes: TechNova S.A. (Licenciante) y DataBridge Soluciones S.R.L. (Licenciatario)\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia] | propósito: Definir el alcance de la licencia otorgada.\n   - [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   - [3. Pago] <-> [3. Pago] | propósito: Detallar las condiciones de pago de la licencia.\n   - [4. Soporte] <-> [4. Soporte] | propósito: Describir el soporte técnico ofrecido.\n   - [5. Terminación] <-> [5. Terminación] | propósito: Especificar las condiciones para la terminación del contrato.\n   - [6. Confidencialidad] <-> [6. Confidencialidad] | propósito: Asegurar la confidencialidad de la información intercambiada.\n   - (no existe) <-> [7. Protección de Datos] | propósito: Compromiso con la normativa de protección de datos.\n\n3. BLOQUES A REVISAR:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia]\n   - [2. Plazo] <-> [2. Plazo]\n   - [3. Pago] <-> [3. Pago]\n   - [4. Soporte] <-> [4. Soporte]\n   - [5. Terminación] <-> [5. Terminación]\n   - (no existe) <-> [7. Protección de Datos]",
         "model": "gpt-4o-2024-08-06",
         "tokens": {
           "input": 787,
-          "output": 385,
-          "total": 1172
+          "output": 400,
+          "total": 1187
         },
         "children": [
           {
@@ -132,21 +132,21 @@
             "model": "gpt-4o-2024-08-06",
             "tokens": {
               "input": 787,
-              "output": 385,
-              "total": 1172
+              "output": 400,
+              "total": 1187
             },
-            "start_ms": 6269,
-            "end_ms": 9496
+            "start_ms": 7596,
+            "end_ms": 11054
           }
         ]
       },
       {
         "name": "extraction_agent",
         "type": "AGENT",
-        "start_ms": 9499,
-        "end_ms": 11831,
+        "start_ms": 11056,
+        "end_ms": 13329,
         "input": {
-          "context_map": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Licencia de Software\n   - Partes: TechNova S.A. (Licenciante) y DataBridge Soluciones S.R.L. (Licenciatario)\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia] | propósito: Definir el alcance de la licencia otorgada.\n   - [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   - [3. Pago] <-> [3. Pago] | propósito: Detallar las condiciones de pago de la licencia.\n   - [4. Soporte] <-> [4. Soporte] | propósito: Describir el soporte técnico ofrecido.\n   - [5. Terminación] <-> [5. Terminación] | propósito: Especificar las condiciones para la rescisión del contrato.\n   - [6. Confidencialidad] <-> [6. Confidencialidad] | propósito: Asegurar la confidencialidad de la información intercambiada.\n   - (no existe) <-> [7. Protección de Datos] | propósito: Compromiso con la normativa de protección de datos.\n\n3. BLOQUES A REVISAR:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia]\n   - [2. Plazo] <-> [2. Plazo]\n   - [3. Pago] <-> [3. Pago]\n   - [4. Soporte] <-> [4. Soporte]\n   - [5. Terminación] <-> [5. Terminación]"
+          "context_map": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Licencia de Software\n   - Partes: TechNova S.A. (Licenciante) y DataBridge Soluciones S.R.L. (Licenciatario)\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia] | propósito: Definir el alcance de la licencia otorgada.\n   - [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   - [3. Pago] <-> [3. Pago] | propósito: Detallar las condiciones de pago de la licencia.\n   - [4. Soporte] <-> [4. Soporte] | propósito: Describir el soporte técnico ofrecido.\n   - [5. Terminación] <-> [5. Terminación] | propósito: Especificar las condiciones para la terminación del contrato.\n   - [6. Confidencialidad] <-> [6. Confidencialidad] | propósito: Asegurar la confidencialidad de la información intercambiada.\n   - (no existe) <-> [7. Protección de Datos] | propósito: Compromiso con la normativa de protección de datos.\n\n3. BLOQUES A REVISAR:\n   - [1. Otorgamiento de Licencia] <-> [1. Otorgamiento de Licencia]\n   - [2. Plazo] <-> [2. Plazo]\n   - [3. Pago] <-> [3. Pago]\n   - [4. Soporte] <-> [4. Soporte]\n   - [5. Terminación] <-> [5. Terminación]\n   - (no existe) <-> [7. Protección de Datos]"
         },
         "output": {
           "sections_changed": [
@@ -165,29 +165,29 @@
             "terminacion",
             "proteccion de datos"
           ],
-          "summary_of_the_change": "Cláusula 1: se elimina 'e intransferible' y 'únicamente para fines internos de la empresa' -> se modifica a 'para operaciones internas de negocio'. Cláusula 2: el plazo pasa de 12 meses a 24 meses. Cláusula 3: el monto de la tarifa anual de licencia pasa de USD 12.000 a USD 15.000. Cláusula 4: se añade 'y chat' al soporte técnico. Cláusula 5: el aviso de terminación pasa de 30 días a 60 días. Cláusula 7: se añade un compromiso de cumplimiento con normativas de protección de datos."
+          "summary_of_the_change": "Cláusula 1: se modifica el uso permitido del software de 'únicamente para fines internos de la empresa' a 'para operaciones internas de negocio'. Cláusula 2: el plazo del contrato se extiende de 12 meses a 24 meses. Cláusula 3: la tarifa anual de licencia se incrementa de USD 12.000 a USD 15.000. Cláusula 4: se añade el soporte técnico vía chat además de correo electrónico. Cláusula 5: el aviso de terminación anticipada cambia de 30 días a 60 días. Cláusula 7: se añade un compromiso del Licenciante para cumplir con las normativas de protección de datos."
         },
         "model": "gpt-4o-2024-08-06",
         "tokens": {
-          "input": 213,
-          "output": 215,
-          "total": 1708
+          "input": 1508,
+          "output": 223,
+          "total": 1731
         },
         "children": [
           {
             "name": "ChatOpenAI",
             "model": "gpt-4o-2024-08-06",
             "tokens": {
-              "input": 213,
-              "output": 215,
-              "total": 1708
+              "input": 1508,
+              "output": 223,
+              "total": 1731
             },
-            "start_ms": 9510,
-            "end_ms": 11828
+            "start_ms": 11060,
+            "end_ms": 13327
           }
         ]
       }
     ]
   },
-  "generated_at": "2026-12-22T11:01:31.450534+00:00"
+  "generated_at": "2026-12-22T11:51:50.099333+00:00"
 }

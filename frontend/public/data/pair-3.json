@@ -35,16 +35,16 @@
     ]
   },
   "trace": {
-    "trace_id": "f3dbf5d5b5afb873eaaf1cde8206fa3f",
-    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/f3dbf5d5b5afb873eaaf1cde8206fa3f",
-    "total_latency_ms": 7105,
+    "trace_id": "739a9090eb08d9bc630325d2b1f0980a",
+    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/739a9090eb08d9bc630325d2b1f0980a",
+    "total_latency_ms": 7956,
     "total_tokens": 4679,
     "spans": [
       {
         "name": "parse_original_contract",
         "type": "SPAN",
-        "start_ms": 1,
-        "end_ms": 1715,
+        "start_ms": 0,
+        "end_ms": 1987,
         "input": {
           "path": "documento_3__original.png"
         },
@@ -64,16 +64,16 @@
               "output": 131,
               "total": 1326
             },
-            "start_ms": 6,
-            "end_ms": 1715
+            "start_ms": 2,
+            "end_ms": 1987
           }
         ]
       },
       {
         "name": "parse_amendment_contract",
         "type": "SPAN",
-        "start_ms": 1715,
-        "end_ms": 3350,
+        "start_ms": 1987,
+        "end_ms": 3624,
         "input": {
           "path": "documento_3__enmienda.png"
         },
@@ -93,21 +93,21 @@
               "output": 145,
               "total": 1340
             },
-            "start_ms": 1721,
-            "end_ms": 3350
+            "start_ms": 1991,
+            "end_ms": 3624
           }
         ]
       },
       {
         "name": "contextualization_agent",
         "type": "AGENT",
-        "start_ms": 3350,
-        "end_ms": 5813,
+        "start_ms": 3624,
+        "end_ms": 6810,
         "input": {
           "original_text": "CONTRATO DE SERVICIO SAAS\n\nEste acuerdo se celebra el 1 de febrero de 2024 entre CloudMetrics Ltd. (\"Proveedor\") y RetailPulse S.A. (\"Cliente\").\n\n1. Servicio\nEl Proveedor brindará acceso a la plataforma de análisis CloudMetrics.\n\n2. Plazo de Suscripción\nLa suscripción tendrá una duración de 12 meses.\n\n3. Precio\nEl Cliente pagará una tarifa mensual de USD 1.200.\n\n4. Disponibilidad del Servicio\nEl Proveedor garantiza una disponibilidad del servicio del 99,5%.\n\n5. Soporte\nEl soporte al cliente se brindará vía correo electrónico.",
           "amendment_text": "CONTRATO DE SERVICIO SAAS – VERSIÓN ACTUALIZADA\n\nEste acuerdo se celebra el 1 de febrero de 2024 entre CloudMetrics Ltd. (\"Proveedor\") y RetailPulse S.A. (\"Cliente\").\n\n1. Servicio\nEl Proveedor brindará acceso a la plataforma de análisis CloudMetrics.\n\n2. Plazo de Suscripción\nLa suscripción tendrá una duración de 12 meses.\n\n3. Precio\nEl Cliente pagará una tarifa mensual de USD 1.250.\n\n4. Disponibilidad del Servicio\nEl Proveedor garantiza una disponibilidad del servicio del 99,9%.\n\n5. Soporte\nEl soporte al cliente se brindará vía correo electrónico y sistema de tickets en línea."
         },
-        "output": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Servicio SaaS\n   - Partes: CloudMetrics Ltd. (\"Proveedor\") y RetailPulse S.A. (\"Cliente\")\n   - La segunda versión es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Servicio] <-> [1. Servicio] | propósito: Describir el acceso a la plataforma de análisis.\n   - [2. Plazo de Suscripción] <-> [2. Plazo de Suscripción] | propósito: Establecer la duración de la suscripción.\n   - [3. Precio] <-> [3. Precio] | propósito: Detallar la tarifa mensual a pagar por el cliente.\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio] | propósito: Garantizar el nivel de disponibilidad del servicio.\n   - [5. Soporte] <-> [5. Soporte] | propósito: Definir los canales de soporte al cliente.\n\n3. BLOQUES A REVISAR:\n   - [3. Precio] <-> [3. Precio]\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio]\n   - [5. Soporte] <-> [5. Soporte]",
+        "output": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Servicio SaaS\n   - Partes: CloudMetrics Ltd. (\"Proveedor\") y RetailPulse S.A. (\"Cliente\")\n   - El segundo documento es una versión completamente restablecida del contrato.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Servicio] <-> [1. Servicio] | propósito: Describir el acceso a la plataforma de análisis.\n   - [2. Plazo de Suscripción] <-> [2. Plazo de Suscripción] | propósito: Establecer la duración de la suscripción.\n   - [3. Precio] <-> [3. Precio] | propósito: Detallar la tarifa mensual a pagar por el cliente.\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio] | propósito: Garantizar el nivel de disponibilidad del servicio.\n   - [5. Soporte] <-> [5. Soporte] | propósito: Definir los canales de soporte al cliente.\n\n3. BLOQUES A REVISAR:\n   - [3. Precio] <-> [3. Precio]\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio]\n   - [5. Soporte] <-> [5. Soporte]",
         "model": "gpt-4o-2024-08-06",
         "tokens": {
           "input": 517,
@@ -123,18 +123,18 @@
               "output": 275,
               "total": 792
             },
-            "start_ms": 3358,
-            "end_ms": 5811
+            "start_ms": 3627,
+            "end_ms": 6809
           }
         ]
       },
       {
         "name": "extraction_agent",
         "type": "AGENT",
-        "start_ms": 5813,
-        "end_ms": 7105,
+        "start_ms": 6810,
+        "end_ms": 7956,
         "input": {
-          "context_map": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Servicio SaaS\n   - Partes: CloudMetrics Ltd. (\"Proveedor\") y RetailPulse S.A. (\"Cliente\")\n   - La segunda versión es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Servicio] <-> [1. Servicio] | propósito: Describir el acceso a la plataforma de análisis.\n   - [2. Plazo de Suscripción] <-> [2. Plazo de Suscripción] | propósito: Establecer la duración de la suscripción.\n   - [3. Precio] <-> [3. Precio] | propósito: Detallar la tarifa mensual a pagar por el cliente.\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio] | propósito: Garantizar el nivel de disponibilidad del servicio.\n   - [5. Soporte] <-> [5. Soporte] | propósito: Definir los canales de soporte al cliente.\n\n3. BLOQUES A REVISAR:\n   - [3. Precio] <-> [3. Precio]\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio]\n   - [5. Soporte] <-> [5. Soporte]"
+          "context_map": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Servicio SaaS\n   - Partes: CloudMetrics Ltd. (\"Proveedor\") y RetailPulse S.A. (\"Cliente\")\n   - El segundo documento es una versión completamente restablecida del contrato.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Servicio] <-> [1. Servicio] | propósito: Describir el acceso a la plataforma de análisis.\n   - [2. Plazo de Suscripción] <-> [2. Plazo de Suscripción] | propósito: Establecer la duración de la suscripción.\n   - [3. Precio] <-> [3. Precio] | propósito: Detallar la tarifa mensual a pagar por el cliente.\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio] | propósito: Garantizar el nivel de disponibilidad del servicio.\n   - [5. Soporte] <-> [5. Soporte] | propósito: Definir los canales de soporte al cliente.\n\n3. BLOQUES A REVISAR:\n   - [3. Precio] <-> [3. Precio]\n   - [4. Disponibilidad del Servicio] <-> [4. Disponibilidad del Servicio]\n   - [5. Soporte] <-> [5. Soporte]"
         },
         "output": {
           "sections_changed": [
@@ -164,12 +164,12 @@
               "output": 108,
               "total": 1221
             },
-            "start_ms": 5821,
-            "end_ms": 7101
+            "start_ms": 6814,
+            "end_ms": 7953
           }
         ]
       }
     ]
   },
-  "generated_at": "2026-12-22T11:02:10.586081+00:00"
+  "generated_at": "2026-12-22T11:52:30.299819+00:00"
 }

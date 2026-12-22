@@ -17,7 +17,7 @@
       "precio",
       "vencimiento"
     ],
-    "summary_of_the_change": "Cláusula 3: el monto pasa de USD 2.500 a USD 2.800 y el vencimiento cambia del día 10 al día 5 de cada mes."
+    "summary_of_the_change": "Cláusula 3: el monto pasa de USD 2.500 a USD 2.800 y el vencimiento del pago cambia del día 10 al día 5 de cada mes."
   },
   "expected_changes": {
     "es": [
@@ -30,16 +30,16 @@
     ]
   },
   "trace": {
-    "trace_id": "66d01b2e066ff0db626624fa1f182443",
-    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/66d01b2e066ff0db626624fa1f182443",
-    "total_latency_ms": 8116,
-    "total_tokens": 4969,
+    "trace_id": "7ad234de59e9e74da562d189ba9e1919",
+    "public_url": "https://cloud.langfuse.com/project/cmvdq6zob08xjad0e6ds5zg6d/traces/7ad234de59e9e74da562d189ba9e1919",
+    "total_latency_ms": 8845,
+    "total_tokens": 4935,
     "spans": [
       {
         "name": "parse_original_contract",
         "type": "SPAN",
-        "start_ms": 1,
-        "end_ms": 1916,
+        "start_ms": 0,
+        "end_ms": 1742,
         "input": {
           "path": "documento_4__original.png"
         },
@@ -59,16 +59,16 @@
               "output": 195,
               "total": 1390
             },
-            "start_ms": 5,
-            "end_ms": 1916
+            "start_ms": 1,
+            "end_ms": 1742
           }
         ]
       },
       {
         "name": "parse_amendment_contract",
         "type": "SPAN",
-        "start_ms": 1917,
-        "end_ms": 4527,
+        "start_ms": 1742,
+        "end_ms": 3714,
         "input": {
           "path": "documento_4__enmienda.png"
         },
@@ -88,26 +88,26 @@
               "output": 205,
               "total": 1400
             },
-            "start_ms": 1924,
-            "end_ms": 4527
+            "start_ms": 1747,
+            "end_ms": 3714
           }
         ]
       },
       {
         "name": "contextualization_agent",
         "type": "AGENT",
-        "start_ms": 4527,
-        "end_ms": 7087,
+        "start_ms": 3714,
+        "end_ms": 7900,
         "input": {
           "original_text": "CONTRATO DE PRESTACIÓN DE SERVICIOS DE MANTENIMIENTO\n\nEl presente contrato se celebra el 1 de abril de 2024 entre Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\").\n\n1. Objeto\nEl Prestador brindará servicios de mantenimiento preventivo y correctivo de los equipos informáticos del Cliente.\n\n2. Plazo\nEl presente contrato tendrá una duración de 12 meses a partir de la fecha de firma.\n\n3. Honorarios\nEl Cliente pagará al Prestador una tarifa mensual de USD 2.500, con vencimiento el día 10 de cada mes.\n\n4. Obligaciones del Prestador\nEl Prestador realizará una visita técnica mensual y atenderá incidencias dentro de las 48 horas hábiles.\n\n5. Terminación\nCualquiera de las partes podrá rescindir el contrato mediante notificación escrita con 30 días de anticipación.",
           "amendment_text": "CONTRATO DE PRESTACIÓN DE SERVICIOS DE  \nMANTENIMIENTO – ENMIENDA\n\nLa presente enmienda modifica el contrato celebrado el 1 de abril de 2024 entre Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\").\n\n1. Objeto  \nEl Prestador brindará servicios de mantenimiento preventivo y correctivo de los equipos informáticos del Cliente.\n\n2. Plazo  \nEl presente contrato tendrá una duración de 12 meses a partir de la fecha de firma.\n\n3. Honorarios  \nEl Cliente pagará al Prestador una tarifa mensual de USD 2.800, con vencimiento el día 5 de cada mes.\n\n4. Obligaciones del Prestador  \nEl Prestador realizará una visita técnica mensual y atenderá incidencias dentro de las 48 horas hábiles.\n\n5. Terminación  \nCualquiera de las partes podrá rescindir el contrato mediante notificación escrita con 30 días de anticipación."
         },
-        "output": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Prestación de Servicios de Mantenimiento\n   - Partes: Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\")\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Objeto] <-> [1. Objeto] | propósito: Definir los servicios de mantenimiento a prestar.\n   - [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   - [3. Honorarios] <-> [3. Honorarios] | propósito: Determinar la tarifa mensual y su vencimiento.\n   - [4. Obligaciones del Prestador] <-> [4. Obligaciones del Prestador] | propósito: Describir las obligaciones del prestador en cuanto a visitas e incidencias.\n   - [5. Terminación] <-> [5. Terminación] | propósito: Establecer las condiciones para la rescisión del contrato.\n\n3. BLOQUES A REVISAR:\n   - [3. Honorarios] <-> [3. Honorarios]",
+        "output": "1. DOCUMENTOS:\n   - Tipo de contrato: Contrato de Prestación de Servicios de Mantenimiento\n   - Partes: Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\")\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   [1. Objeto] <-> [1. Objeto] | propósito: Definir los servicios de mantenimiento a prestar.\n   [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   [3. Honorarios] <-> [3. Honorarios] | propósito: Determinar la tarifa mensual y su vencimiento.\n   [4. Obligaciones del Prestador] <-> [4. Obligaciones del Prestador] | propósito: Describir las obligaciones del Prestador.\n   [5. Terminación] <-> [5. Terminación] | propósito: Regular la rescisión del contrato.\n\n3. BLOQUES A REVISAR:\n   - [3. Honorarios] <-> [3. Honorarios]",
         "model": "gpt-4o-2024-08-06",
         "tokens": {
           "input": 641,
-          "output": 255,
-          "total": 896
+          "output": 237,
+          "total": 878
         },
         "children": [
           {
@@ -115,21 +115,21 @@
             "model": "gpt-4o-2024-08-06",
             "tokens": {
               "input": 641,
-              "output": 255,
-              "total": 896
+              "output": 237,
+              "total": 878
             },
-            "start_ms": 4533,
-            "end_ms": 7085
+            "start_ms": 3720,
+            "end_ms": 7898
           }
         ]
       },
       {
         "name": "extraction_agent",
         "type": "AGENT",
-        "start_ms": 7087,
-        "end_ms": 8115,
+        "start_ms": 7900,
+        "end_ms": 8845,
         "input": {
-          "context_map": "1. DOCUMENTOS: \n   - Tipo de contrato: Contrato de Prestación de Servicios de Mantenimiento\n   - Partes: Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\")\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   - [1. Objeto] <-> [1. Objeto] | propósito: Definir los servicios de mantenimiento a prestar.\n   - [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   - [3. Honorarios] <-> [3. Honorarios] | propósito: Determinar la tarifa mensual y su vencimiento.\n   - [4. Obligaciones del Prestador] <-> [4. Obligaciones del Prestador] | propósito: Describir las obligaciones del prestador en cuanto a visitas e incidencias.\n   - [5. Terminación] <-> [5. Terminación] | propósito: Establecer las condiciones para la rescisión del contrato.\n\n3. BLOQUES A REVISAR:\n   - [3. Honorarios] <-> [3. Honorarios]"
+          "context_map": "1. DOCUMENTOS:\n   - Tipo de contrato: Contrato de Prestación de Servicios de Mantenimiento\n   - Partes: Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\")\n   - La segunda es una enmienda parcial del contrato original.\n\n2. CORRESPONDENCIA DE SECCIONES:\n   [1. Objeto] <-> [1. Objeto] | propósito: Definir los servicios de mantenimiento a prestar.\n   [2. Plazo] <-> [2. Plazo] | propósito: Establecer la duración del contrato.\n   [3. Honorarios] <-> [3. Honorarios] | propósito: Determinar la tarifa mensual y su vencimiento.\n   [4. Obligaciones del Prestador] <-> [4. Obligaciones del Prestador] | propósito: Describir las obligaciones del Prestador.\n   [5. Terminación] <-> [5. Terminación] | propósito: Regular la rescisión del contrato.\n\n3. BLOQUES A REVISAR:\n   - [3. Honorarios] <-> [3. Honorarios]"
         },
         "output": {
           "sections_changed": [
@@ -139,29 +139,29 @@
             "precio",
             "vencimiento"
           ],
-          "summary_of_the_change": "Cláusula 3: el monto pasa de USD 2.500 a USD 2.800 y el vencimiento cambia del día 10 al día 5 de cada mes."
+          "summary_of_the_change": "Cláusula 3: el monto pasa de USD 2.500 a USD 2.800 y el vencimiento del pago cambia del día 10 al día 5 de cada mes."
         },
         "model": "gpt-4o-2024-08-06",
         "tokens": {
-          "input": 1217,
-          "output": 66,
-          "total": 1283
+          "input": 1199,
+          "output": 68,
+          "total": 1267
         },
         "children": [
           {
             "name": "ChatOpenAI",
             "model": "gpt-4o-2024-08-06",
             "tokens": {
-              "input": 1217,
-              "output": 66,
-              "total": 1283
+              "input": 1199,
+              "output": 68,
+              "total": 1267
             },
-            "start_ms": 7098,
-            "end_ms": 8111
+            "start_ms": 7908,
+            "end_ms": 8843
           }
         ]
       }
     ]
   },
-  "generated_at": "2026-12-22T11:02:29.282560+00:00"
+  "generated_at": "2026-12-22T11:52:46.546302+00:00"
 }
