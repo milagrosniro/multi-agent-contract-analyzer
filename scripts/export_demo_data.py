@@ -5,6 +5,7 @@ Gasta API de OpenAI y deja las 4 trazas públicas en Langfuse. Cada par se corre
 """
 
 import json
+import os
 import shutil
 import sys
 import time
@@ -21,6 +22,11 @@ CONTRACTS_DIR = ROOT / "data" / "test_contracts"
 OUTPUT_DIR = ROOT / "frontend" / "public" / "data"
 EXPECTED_FILE = Path(__file__).resolve().parent / "expected_changes.json"
 PAIRS = [1, 2, 3, 4]
+
+
+def _relative_path(path: Path) -> str:
+    """Ruta relativa a la raíz del proyecto: es la que queda grabada en la traza pública."""
+    return path.relative_to(ROOT).as_posix()
 
 
 def _parse_io(value):
@@ -117,6 +123,7 @@ def build_pair_record(n: int, result: dict, trace: dict, expected: dict) -> dict
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
+    os.chdir(ROOT)  # las rutas relativas que recibe el pipeline se resuelven desde la raíz
     expected = json.loads(EXPECTED_FILE.read_text(encoding="utf-8"))
     (OUTPUT_DIR / "img").mkdir(parents=True, exist_ok=True)
     langfuse = get_client()
@@ -125,7 +132,9 @@ def main() -> int:
         original = CONTRACTS_DIR / f"documento_{n}__original.png"
         amendment = CONTRACTS_DIR / f"documento_{n}__enmienda.png"
         print(f"Par {n}: corriendo el pipeline...")
-        result, trace_id = run_pipeline_with_trace(str(original), str(amendment), publish=True)
+        result, trace_id = run_pipeline_with_trace(
+            _relative_path(original), _relative_path(amendment), publish=True
+        )
         if trace_id is None:
             print("Error: Langfuse no está configurado (faltan las claves en .env)", file=sys.stderr)
             return 1

@@ -76,3 +76,8 @@ def test_record_keeps_only_file_names_in_stage_paths():
     record = build_pair_record(4, RESULT, trace, EXPECTED)
     assert record["trace"]["spans"][0]["input"]["path"] == "documento_4__original.png"
     assert "someone" not in json.dumps(record)
+
+
+def test_pipeline_gets_paths_relative_to_project_root():
+    from scripts.export_demo_data import CONTRACTS_DIR, _relative_path
+    assert _relative_path(CONTRACTS_DIR / "documento_1__original.png") == "data/test_contracts/documento_1__original.png"
