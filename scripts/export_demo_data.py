@@ -23,10 +23,20 @@ EXPECTED_FILE = Path(__file__).resolve().parent / "expected_changes.json"
 PAIRS = [1, 2, 3, 4]
 
 
+def _parse_io(value):
+    """La API v2 devuelve input/output como strings crudos: si son JSON, se decodifican."""
+    if not isinstance(value, str):
+        return value
+    try:
+        return json.loads(value)
+    except json.JSONDecodeError:
+        return value
+
+
 def _langfuse_fetch(trace_id: str) -> list[dict]:
     """Baja las observaciones de una traza con el formato que espera build_trace."""
     response = get_client().api.observations.get_many(
-        trace_id=trace_id, fields="core,basic,io,model,usage", parse_io_as_json=True, limit=100
+        trace_id=trace_id, fields="core,basic,io,model,usage", limit=100
     )
     return [
         {
@@ -36,8 +46,8 @@ def _langfuse_fetch(trace_id: str) -> list[dict]:
             "startTime": o.start_time.isoformat(),
             "endTime": (o.end_time or o.start_time).isoformat(),
             "parentObservationId": o.parent_observation_id,
-            "input": o.input,
-            "output": o.output,
+            "input": _parse_io(o.input),
+            "output": _parse_io(o.output),
             "model": o.model,
             "usageDetails": o.usage_details,
         }

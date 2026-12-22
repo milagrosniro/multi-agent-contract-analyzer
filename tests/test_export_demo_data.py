@@ -58,3 +58,13 @@ def test_record_has_no_secrets(monkeypatch):
     dumped = json.dumps(build_pair_record(4, RESULT, TRACE, EXPECTED))
     assert "sk-test-123" not in dumped
     assert "sk-lf-xyz" not in dumped
+
+
+def test_parse_io_decodes_json_strings():
+    from scripts.export_demo_data import _parse_io
+
+    # La API v2 devuelve input/output como strings crudos
+    assert _parse_io('{"path": "a.png"}') == {"path": "a.png"}
+    assert _parse_io('"texto transcripto"') == "texto transcripto"
+    assert _parse_io("texto sin comillas") == "texto sin comillas"
+    assert _parse_io(None) is None
