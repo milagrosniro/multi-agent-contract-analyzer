@@ -28,29 +28,23 @@ body {
   background: var(--color-highlight);
 }
 
-/* Tachado rojo que se dibuja una vez de izquierda a derecha */
+/* Tachado rojo que se dibuja una vez de izquierda a derecha.
+   Es un fondo (no un ::after) para que funcione aunque el texto ocupe dos renglones. */
 .strike {
-  position: relative;
   color: var(--color-red);
   text-decoration: none;
-}
-.strike::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 55%;
-  height: 0.06em;
-  background: var(--color-red);
-  transform-origin: left;
-  animation: strike-through 0.7s 0.4s ease-out both;
+  background-image: linear-gradient(var(--color-red), var(--color-red));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 100% 0.06em;
+  animation: strike-through 0.8s 0.4s ease-out both;
 }
 @keyframes strike-through {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from { background-size: 0% 0.06em; }
+  to { background-size: 100% 0.06em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .strike::after { animation: none; }
+  .strike { animation: none; }
 }
 
 /* Resaltado tipo marcador en el 38% inferior de la línea */

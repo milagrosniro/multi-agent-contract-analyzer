@@ -79,7 +79,7 @@ export function Demo({ pairs, failed }: Props) {
               <div className="space-y-8 pt-2">
                 {redlines.map((redline) => <ClauseSheet key={redline.section} redline={redline} />)}
                 <ExpectedVsDetected pair={pair} />
-                <div className="grid gap-8 lg:grid-cols-2">
+                <div className="space-y-8">
                   <JsonPanel result={pair.result} />
                   <TraceWaterfall trace={pair.trace} selected={selectedStage} onSelect={setSelectedStage} />
                 </div>

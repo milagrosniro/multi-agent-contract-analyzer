@@ -30,14 +30,14 @@ export function TraceWaterfall({ trace, selected, onSelect }: Props) {
                   aria-pressed={active}
                   className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 text-left font-mono text-[11px] hover:bg-white sm:grid-cols-[150px_minmax(0,1fr)_auto]"
                 >
-                  <span className={`truncate ${active ? 'text-red' : ''}`}>{stage.name}</span>
-                  <span className="relative col-span-2 h-2 border-b border-dotted border-muted/50 sm:col-span-1 sm:row-start-1 sm:col-start-2">
+                  <span className={`col-start-1 row-start-1 truncate ${active ? 'text-red' : ''}`}>{stage.name}</span>
+                  <span className="relative col-span-2 col-start-1 row-start-2 h-2 border-b border-dotted border-muted/50 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                     <span
                       className={`absolute top-0 h-2 ${active ? 'bg-red' : 'bg-ink'}`}
                       style={{ left: `${left}%`, width: `${width}%` }}
                     />
                   </span>
-                  <span className="row-start-1 text-right text-muted sm:col-start-3">
+                  <span className="col-start-2 row-start-1 text-right text-muted sm:col-start-3">
                     {formatMs(stage.end_ms - stage.start_ms, lang)} · {formatTokens(stage.tokens.total, lang)} tok
                   </span>
                 </button>
