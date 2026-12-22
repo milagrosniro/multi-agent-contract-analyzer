@@ -41,7 +41,7 @@
         "start_ms": 1,
         "end_ms": 1916,
         "input": {
-          "path": "C:\\Users\\nirom\\Documents\\AI ENGINEER\\AI-ENGINEER-PROYECTO-INTEGRADOR\\data\\test_contracts\\documento_4__original.png"
+          "path": "documento_4__original.png"
         },
         "output": "CONTRATO DE PRESTACIÓN DE SERVICIOS DE MANTENIMIENTO\n\nEl presente contrato se celebra el 1 de abril de 2024 entre Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\").\n\n1. Objeto\nEl Prestador brindará servicios de mantenimiento preventivo y correctivo de los equipos informáticos del Cliente.\n\n2. Plazo\nEl presente contrato tendrá una duración de 12 meses a partir de la fecha de firma.\n\n3. Honorarios\nEl Cliente pagará al Prestador una tarifa mensual de USD 2.500, con vencimiento el día 10 de cada mes.\n\n4. Obligaciones del Prestador\nEl Prestador realizará una visita técnica mensual y atenderá incidencias dentro de las 48 horas hábiles.\n\n5. Terminación\nCualquiera de las partes podrá rescindir el contrato mediante notificación escrita con 30 días de anticipación.",
         "model": "gpt-4o",
@@ -70,7 +70,7 @@
         "start_ms": 1917,
         "end_ms": 4527,
         "input": {
-          "path": "C:\\Users\\nirom\\Documents\\AI ENGINEER\\AI-ENGINEER-PROYECTO-INTEGRADOR\\data\\test_contracts\\documento_4__enmienda.png"
+          "path": "documento_4__enmienda.png"
         },
         "output": "CONTRATO DE PRESTACIÓN DE SERVICIOS DE  \nMANTENIMIENTO – ENMIENDA\n\nLa presente enmienda modifica el contrato celebrado el 1 de abril de 2024 entre Servitec Integral S.R.L. (\"Prestador\") y Alfa Logística S.A. (\"Cliente\").\n\n1. Objeto  \nEl Prestador brindará servicios de mantenimiento preventivo y correctivo de los equipos informáticos del Cliente.\n\n2. Plazo  \nEl presente contrato tendrá una duración de 12 meses a partir de la fecha de firma.\n\n3. Honorarios  \nEl Cliente pagará al Prestador una tarifa mensual de USD 2.800, con vencimiento el día 5 de cada mes.\n\n4. Obligaciones del Prestador  \nEl Prestador realizará una visita técnica mensual y atenderá incidencias dentro de las 48 horas hábiles.\n\n5. Terminación  \nCualquiera de las partes podrá rescindir el contrato mediante notificación escrita con 30 días de anticipación.",
         "model": "gpt-4o",

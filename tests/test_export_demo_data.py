@@ -68,3 +68,11 @@ def test_parse_io_decodes_json_strings():
     assert _parse_io('"texto transcripto"') == "texto transcripto"
     assert _parse_io("texto sin comillas") == "texto sin comillas"
     assert _parse_io(None) is None
+
+
+def test_record_keeps_only_file_names_in_stage_paths():
+    local = r"C:\Users\someone\proj\data\test_contracts\documento_4__original.png"
+    trace = {**TRACE, "spans": [{"name": "parse_original_contract", "input": {"path": local}, "children": []}]}
+    record = build_pair_record(4, RESULT, trace, EXPECTED)
+    assert record["trace"]["spans"][0]["input"]["path"] == "documento_4__original.png"
+    assert "someone" not in json.dumps(record)

@@ -54,7 +54,7 @@
         "start_ms": 1,
         "end_ms": 2093,
         "input": {
-          "path": "C:\\Users\\nirom\\Documents\\AI ENGINEER\\AI-ENGINEER-PROYECTO-INTEGRADOR\\data\\test_contracts\\documento_2__original.png"
+          "path": "documento_2__original.png"
         },
         "output": "CONTRATO DE SERVICIOS DE CONSULTORÍA\n\nEste contrato se celebra el 10 de enero de 2024 entre Orion Consulting Group (\"Consultor\") y GreenWave Energía S.A. (\"Cliente\").\n\n1. Alcance del Servicio\nEl Consultor brindará servicios de consultoría estratégica relacionados con la expansión de proyectos de energía renovable.\n\n2. Duración\nEl servicio tendrá una duración de 6 meses.\n\n3. Honorarios\nEl Cliente pagará al Consultor una tarifa mensual de USD 8.000.\n\n4. Entregables\nEl Consultor entregará reportes mensuales de avance y un informe final con recomendaciones estratégicas.\n\n5. Confidencialidad\nToda la información intercambiada durante el proyecto será considerada confidencial.\n\n6. Legislación Aplicable\nEste contrato se regirá por las leyes del Estado de California.",
         "model": "gpt-4o",
@@ -83,7 +83,7 @@
         "start_ms": 2094,
         "end_ms": 4040,
         "input": {
-          "path": "C:\\Users\\nirom\\Documents\\AI ENGINEER\\AI-ENGINEER-PROYECTO-INTEGRADOR\\data\\test_contracts\\documento_2__enmienda.png"
+          "path": "documento_2__enmienda.png"
         },
         "output": "CONTRATO DE SERVICIOS DE CONSULTORÍA – ENMIENDA\n\nLa presente enmienda modifica el contrato celebrado el 10 de enero de 2024 entre Orion Consulting Group (\"Consultor\") y GreenWave Energía S.A. (\"Cliente\").\n\n1. Alcance del Servicio\nEl Consultor brindará servicios de consultoría estratégica relacionados con la expansión de proyectos de energía renovable y análisis regulatorio.\n\n2. Duración\nEl servicio tendrá una duración de 9 meses.\n\n3. Honorarios\nEl Cliente pagará al Consultor una tarifa mensual de USD 9.500.\n\n4. Entregables\nEl Consultor entregará reportes quincenales de avance y un informe final con recomendaciones estratégicas.\n\n5. Confidencialidad\nToda la información intercambiada durante el proyecto será considerada confidencial.\n\n6. Legislación Aplicable\nEste contrato se regirá por las leyes del Estado de California.\n\n7. Propiedad Intelectual\nTodos los entregables producidos durante el proyecto pasarán a ser propiedad del Cliente una vez realizado el pago final.",
         "model": "gpt-4o",

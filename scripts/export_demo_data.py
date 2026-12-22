@@ -9,7 +9,7 @@ import shutil
 import sys
 import time
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 
 from langfuse import get_client
 
@@ -87,6 +87,17 @@ def fetch_observations(trace_id: str, fetch=None, timeout_s: float = 90, interva
         time.sleep(interval_s)
 
 
+def _strip_local_paths(trace: dict) -> dict:
+    """Deja solo el nombre de archivo en input.path: la ruta local expone el usuario de la máquina."""
+    spans = []
+    for span in trace.get("spans", []):
+        span = dict(span)
+        if isinstance(span.get("input"), dict) and isinstance(span["input"].get("path"), str):
+            span["input"] = {**span["input"], "path": PureWindowsPath(span["input"]["path"]).name}
+        spans.append(span)
+    return {**trace, "spans": spans}
+
+
 def build_pair_record(n: int, result: dict, trace: dict, expected: dict) -> dict:
     """Arma el JSON de un par tal como lo lee el frontend."""
     return {
@@ -99,7 +110,7 @@ def build_pair_record(n: int, result: dict, trace: dict, expected: dict) -> dict
         },
         "result": result,
         "expected_changes": {"es": expected["es"], "en": expected["en"]},
-        "trace": trace,
+        "trace": _strip_local_paths(trace),
         "generated_at": datetime.now(timezone.utc).isoformat(),
     }
 
