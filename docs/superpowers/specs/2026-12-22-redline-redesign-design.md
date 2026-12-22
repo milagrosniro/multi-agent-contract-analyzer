@@ -1,6 +1,6 @@
 # Diseño — Rediseño "Redline" de la página demo
 
-Fecha: 2026-12-22 · Estado: borrador para aprobación
+Fecha: 2026-12-22 · Estado: listo para aprobación
 Extiende: `2026-12-08-portfolio-frontend-design.md` (todo lo de ese documento sigue vigente salvo el estilo).
 
 ## Intención y por qué
@@ -92,7 +92,10 @@ de referencia visual; no es código a copiar tal cual).
 - Etiqueta por cláusula: MODIFICADA / AGREGADA / ELIMINADA (EN: MODIFIED / ADDED / REMOVED).
 - Las diferencias de mayúsculas, espacios y puntuación pegada cuentan como cambios (no se "limpia"
   ninguna palabra: se muestra lo que transcribió el modelo).
-- **Markdown del modelo** (decisión de Claude): GPT-4o puede escribir `**3. Honorarios**` o
+- **Datos reales ya exportados** (22/12, `frontend/public/data/`): las transcripciones vienen en texto
+  plano, con cada encabezado `N. Título` en su propia línea. Latencias: 11,8 / 9,5 / 7,1 / 8,1 s.
+  Los tests del diff usan extractos de estas transcripciones reales.
+- **Markdown del modelo** (decisión de Claude, por robustez aunque hoy no aparece): GPT-4o puede escribir `**3. Honorarios**` o
   `### 3. Honorarios`. Para detectar encabezados se ignoran `#`, `*` y espacios al inicio de la línea;
   al mostrar, se ocultan los marcadores `**`, `*` y `#` de inicio, pero se conservan todas las palabras.
   Los tests cubren encabezados con y sin esos marcadores.
