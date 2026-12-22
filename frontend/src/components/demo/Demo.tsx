@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { PAIR_IDS, loadPair } from '../../data'
+import { PAIR_IDS } from '../../data'
 import { useLang } from '../../i18n'
 import { usePlayback } from '../../lib/playback'
 import type { PairData } from '../../types'
@@ -11,24 +11,14 @@ import { StageDetail } from './StageDetail'
 import { Stepper } from './Stepper'
 import { TraceWaterfall } from './TraceWaterfall'
 
-export function Demo() {
+interface Props {
+  pairs: Record<string, PairData | undefined>
+  failed: Record<string, boolean>
+}
+
+export function Demo({ pairs, failed }: Props) {
   const { t } = useLang()
   const [activeId, setActiveId] = useState<string>(PAIR_IDS[0])
-  const [pairs, setPairs] = useState<Record<string, PairData | undefined>>({})
-  const [failed, setFailed] = useState<Record<string, boolean>>({})
-
-  // Se cargan los 4 pares de una vez: las pestañas necesitan sus títulos
-  useEffect(() => {
-    let cancelled = false
-    for (const id of PAIR_IDS) {
-      loadPair(id)
-        .then((data) => !cancelled && setPairs((prev) => ({ ...prev, [id]: data })))
-        .catch(() => !cancelled && setFailed((prev) => ({ ...prev, [id]: true })))
-    }
-    return () => {
-      cancelled = true
-    }
-  }, [])
 
   const pair = pairs[activeId]
   const { elapsedMs, finished, playing, play } = usePlayback(pair?.trace.total_latency_ms ?? 0, activeId)

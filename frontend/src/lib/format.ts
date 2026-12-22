@@ -1,4 +1,11 @@
-import type { Lang } from '../types'
+import type { Lang, PairData } from '../types'
+
+/** Latencia promedio de las corridas cargadas, en segundos enteros. null si todavía no hay datos. */
+export function averageLatencySeconds(pairs: PairData[]): number | null {
+  if (pairs.length === 0) return null
+  const totalMs = pairs.reduce((sum, pair) => sum + pair.trace.total_latency_ms, 0)
+  return Math.round(totalMs / pairs.length / 1000)
+}
 
 /** Separador de miles fijo por idioma (Intl en español no agrupa números de 4 cifras). */
 export function formatTokens(n: number | null | undefined, lang: Lang): string {

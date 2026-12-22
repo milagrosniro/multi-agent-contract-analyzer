@@ -1,18 +1,74 @@
 @import 'tailwindcss';
 
-/* Estilo legal-tech claro y editorial (ver spec) */
+/* Sistema "Redline": la página como un contrato corregido (ver spec 2026-12-22) */
 @theme {
-  --color-paper: #faf8f4;
-  --color-ink: #1c2333;
-  --color-accent: #1f4e79;
-  --color-running: #b07d2b;
-  --color-line: #e6dfd2;
-  --color-muted: #6b6455;
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+  --color-paper: #fbfaf7;
+  --color-ink: #161616;
+  --color-muted: #8a8580;
+  --color-rule: #dcd7ce;
+  --color-sheet: #e4e0d8;
+  --color-red: #c8102e;
+  --color-green: #0f5132;
+  --color-green-bg: #e3efe7;
+  --color-highlight: #cfe3d6;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --radius-sm: 0;
+  --radius: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
 }
 
 body {
   @apply bg-paper font-sans text-ink antialiased;
+}
+
+::selection {
+  background: var(--color-highlight);
+}
+
+/* Tachado rojo que se dibuja una vez de izquierda a derecha */
+.strike {
+  position: relative;
+  color: var(--color-red);
+  text-decoration: none;
+}
+.strike::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 55%;
+  height: 0.06em;
+  background: var(--color-red);
+  transform-origin: left;
+  animation: strike-through 0.7s 0.4s ease-out both;
+}
+@keyframes strike-through {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strike::after { animation: none; }
+}
+
+/* Resaltado tipo marcador en el 38% inferior de la línea */
+.highlight {
+  background: linear-gradient(transparent 62%, var(--color-highlight) 62%);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Tachado y agregado dentro de las cláusulas */
+.redline-del {
+  color: var(--color-red);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+.redline-ins {
+  color: var(--color-green);
+  background: var(--color-green-bg);
+  text-decoration: none;
+  padding: 0 0.15em;
 }
