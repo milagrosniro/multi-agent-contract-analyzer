@@ -72,7 +72,6 @@ const strings = {
     architectureLangfuse: 'Cada cláusula es un span en Langfuse: input, output, latencia y tokens.',
     decisionsTitle: 'Decisiones técnicas.',
     limitationsTitle: 'Limitaciones conocidas.',
-    limitationsBody: 'TODO-after-export',
   },
   en: {
     navTitle: 'CONTRACT ANALYZER — LEGALMOVE',
@@ -143,7 +142,6 @@ const strings = {
     architectureLangfuse: 'Every clause is a span in Langfuse: input, output, latency and tokens.',
     decisionsTitle: 'Technical decisions.',
     limitationsTitle: 'Known limitations.',
-    limitationsBody: 'TODO-after-export',
   },
 }
 

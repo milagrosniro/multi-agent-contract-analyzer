@@ -26,9 +26,16 @@ describe('Static sections', () => {
     expect(within(screen.getByTestId('decisions')).getAllByRole('listitem')[0].textContent).toMatch(/^Whereas/)
   })
 
-  it('has a caveats section', () => {
+  it('lists the known limitations from the real runs in both languages', () => {
+    setBrowserLanguage('es-AR')
     stubFetch()
     render(<App />)
-    expect(screen.getByTestId('limitations')).toBeInTheDocument()
+    const list = screen.getByTestId('limitations')
+    expect(within(list).getAllByRole('listitem')).toHaveLength(5)
+    expect(list.textContent).not.toMatch(/TODO/)
+    expect(list.textContent).toMatch(/intransferible/)
+    expect(within(list).getByText('5.1')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }))
+    expect(screen.getByTestId('limitations').textContent).toMatch(/non-transferable/)
   })
 })
