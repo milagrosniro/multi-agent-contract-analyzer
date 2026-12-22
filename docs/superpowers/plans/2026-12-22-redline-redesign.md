@@ -4,7 +4,7 @@
 
 **Goal:** Reemplazar el estilo del sitio demo por el sistema "Redline" (la página como contrato corregido) y agregar el redline real de las cláusulas que marcó el Agente 2.
 
-**Architecture:** Se rediseñan los componentes existentes de `frontend/src` sin tocar la carga de datos, el i18n, el reloj ni los formatos. Un módulo puro nuevo (`lib/redline.ts`) parte las transcripciones en cláusulas y hace el diff por palabras; un componente lo dibuja. Un layout común (`Section`) da la grilla § / contenido / margen.
+**Architecture:** Se rediseñan los componentes existentes de `frontend/src` sin tocar la carga de datos, el i18n, el reloj ni los formatos. Un módulo puro nuevo (`lib/redline.ts`) parte las transcripciones en cláusulas y hace el diff por palabras; un componente lo dibuja. Un layout común (`Section`) da la grilla ordinal / contenido / margen.
 
 **Tech Stack:** React 19 + TypeScript, Vite 7, Tailwind 4, Vitest + Testing Library. Sin dependencias nuevas.
 
@@ -58,7 +58,7 @@
 - [ ] **Step 4:** Mismo comando → PASS.
 - [ ] **Step 5:** Commit `feat: split transcriptions into clauses and diff them by word`.
 
-### Task 2: Sistema visual, layout de secciones, barra, § 01 y firma
+### Task 2: Sistema visual, layout de secciones, barra, PRIMERA y firma
 
 **Files:**
 - Create: `frontend/src/components/Section.tsx`, `frontend/src/components/Signature.tsx`
@@ -67,7 +67,7 @@
 
 **Interfaces:**
 - Produces:
-  - `<Section number="01" name={t('secObject')} margin={ReactNode?}>{children}</Section>` — grilla `90px 1fr 230px` en `md+`, una columna en mobile; muestra `§ 01` + nombre en mono gris; filete inferior.
+  - `<Section number="01" name={t('secObject')} margin={ReactNode?}>{children}</Section>` — grilla `110px 1fr 230px` en `md+`, una columna en mobile; muestra el ordinal (`t("ordinal_01")` = PRIMERA / FIRST … QUINTA / FIFTH) + nombre en mono gris. Sin el signo §; filete inferior.
   - `averageLatencySeconds(pairs: PairData[]): number | null` en `lib/format.ts` — promedio de `trace.total_latency_ms`/1000 redondeado; `null` si no hay pares.
   - Los pares cargados pasan a vivir en `App` (se sube el estado de `Demo`): `usePairs(): { pairs: Record<string, PairData | undefined>; failed: Record<string, boolean> }` en `frontend/src/data.ts`; `Demo` y `Hero` lo reciben por props.
 - Copy fijado: título ES "Revisar una enmienda ~~lleva una tarde~~ *lleva ~{n} segundos.*" / EN "Reviewing an amendment ~~takes an afternoon~~ *takes ~{n} seconds.*"; sin datos: "lleva segundos." / "takes seconds."; nota al margen ES "Proyecto integrador · AI Engineering (Henry). Todo lo que ves abajo son corridas reales, sin editar." / EN "Capstone project · AI Engineering (Henry). Everything below comes from real runs, unedited."; firma "María Milagros Niro" + "AI Engineer · GitHub · LinkedIn".
@@ -83,7 +83,7 @@
 - [ ] **Step 4:** `npx vitest run` → PASS; `npm run build` OK.
 - [ ] **Step 5:** Commit `feat: redline visual system, section layout, hero and signature`.
 
-### Task 3: § 02 Demostración
+### Task 3: SEGUNDA · Demostración
 
 **Files:**
 - Create: `frontend/src/components/demo/ClauseSheet.tsx`, `frontend/src/__tests__/clauses.test.tsx`
@@ -105,7 +105,7 @@
 - [ ] **Step 4:** `npx vitest run` → todos PASS (los de `demo`/`results` también).
 - [ ] **Step 5:** Commit `feat: redline demo section with clause sheets and annexes`.
 
-### Task 4: § 03 Arquitectura, § 04 Considerandos, § 05 Salvedades
+### Task 4: TERCERA · Arquitectura, CUARTA · Considerandos, QUINTA · Salvedades
 
 **Files:**
 - Modify: `frontend/src/components/{Architecture,Decisions,Limitations}.tsx`, `frontend/src/i18n.tsx`, `frontend/src/__tests__/sections.test.tsx`

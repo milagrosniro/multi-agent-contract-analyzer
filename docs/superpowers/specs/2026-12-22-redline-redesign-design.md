@@ -16,8 +16,8 @@ de referencia visual; no es código a copiar tal cual).
 ## Objetivos
 
 - Reemplazar el estilo visual completo del sitio por el sistema Redline (abajo).
-- Reorganizar las secciones como un contrato: § 01 Objeto, § 02 Demostración, § 03 Arquitectura,
-  § 04 Considerandos, § 05 Salvedades, Firma.
+- Reorganizar las secciones como un contrato: PRIMERA · Objeto, SEGUNDA · Demostración, TERCERA · Arquitectura,
+  CUARTA · Considerandos, QUINTA · Salvedades, Firma. Las secciones se numeran con ordinales en mayúscula, como las cláusulas de un contrato argentino (EN: FIRST, SECOND, THIRD, FOURTH, FIFTH). Sin el signo §.
 - **Nuevo: cláusula con redline real.** Al terminar la reproducción, mostrar cada cláusula que el
   Agente 2 marcó en `sections_changed` con el diff palabra por palabra entre las dos transcripciones
   reales (output de `parse_original_contract` y `parse_amendment_contract`).
@@ -49,7 +49,7 @@ de referencia visual; no es código a copiar tal cual).
   Resaltado del título: `#cfe3d6` al 38% inferior de la línea.
 - **Tipografías (Google Fonts):** Instrument Serif (títulos y texto de cláusulas), Instrument Sans
   (cuerpo), IBM Plex Mono (navegación, numeración, notas al margen, JSON, traza). Sin Inter.
-- **Grilla:** 3 columnas en desktop — numeración `§ 0N` + nombre (≈90 px) · contenido · margen de
+- **Grilla:** 3 columnas en desktop — ordinal (`PRIMERA`) + nombre (≈110 px) · contenido · margen de
   notas (≈230 px). En mobile, una columna: la numeración arriba del título y las notas debajo.
 - **Elementos:** bordes rectos (radio 0), filetes de 1 px, sombra solo en la "hoja" de la cláusula
   (`6px 6px 0 #efece6`). Botón principal negro, texto mono.
@@ -63,18 +63,18 @@ de referencia visual; no es código a copiar tal cual).
 ## Secciones
 
 1. **Barra:** `CONTRACT ANALYZER — LEGALMOVE` · ES/EN (el activo en negativo) · GitHub · LinkedIn.
-2. **§ 01 Objeto:** título con tachado, bajada, nota al margen ("Proyecto integrador · AI Engineering
+2. **PRIMERA · Objeto:** título con tachado, bajada, nota al margen ("Proyecto integrador · AI Engineering
    (Henry). Todo lo que ves abajo son corridas reales, sin editar.").
-3. **§ 02 Demostración:** índice de 4 pares (tabla de 4 celdas con borde; activo en negativo),
+3. **SEGUNDA · Demostración:** índice de 4 pares (tabla de 4 celdas con borde; activo en negativo),
    escaneos lado a lado (ampliables), botón **▶ Analizar este par**, registro de etapas en el margen
    (✓ / ● rojo / ○, con tiempos). Al terminar: cláusulas con redline → esperado vs. detectado (dos
    columnas con borde) → **Anexo A · Salida JSON** y **Anexo B · Traza en Langfuse** (regla con barras
    por etapa sobre el tiempo total, la etapa elegida en rojo, link a la traza pública). Clic en una
    etapa (registro o barra) abre su detalle (input, output, llamadas al modelo).
-4. **§ 03 Arquitectura:** "Cinco cláusulas, en orden." Lista numerada 3.1–3.5 con título serif,
+4. **TERCERA · Arquitectura:** "Cinco cláusulas, en orden." Lista numerada 3.1–3.5 con título serif,
    descripción y archivo del repo en mono. Nota al margen sobre observabilidad.
-5. **§ 04 Considerandos:** las 10 decisiones como "*Considerando* que …, se …" (EN: "*Whereas* …").
-6. **§ 05 Salvedades:** limitaciones (texto se escribe en la Task 8, después de la corrida real).
+5. **CUARTA · Considerandos:** las 10 decisiones como "*Considerando* que …, se …" (EN: "*Whereas* …").
+6. **QUINTA · Salvedades:** limitaciones (texto se escribe en la Task 8, después de la corrida real).
 7. **Firma:** "María Milagros Niro" en serif itálica sobre una línea, debajo "AI Engineer · GitHub ·
    LinkedIn".
 
