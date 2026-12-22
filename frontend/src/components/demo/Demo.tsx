@@ -1,8 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { PAIR_IDS } from '../../data'
 import { useLang } from '../../i18n'
 import { usePlayback } from '../../lib/playback'
+import { buildClauseRedlines } from '../../lib/redline'
 import type { PairData } from '../../types'
+import { MarginNote, Section } from '../Section'
+import { ClauseSheet } from './ClauseSheet'
 import { ExpectedVsDetected } from './ExpectedVsDetected'
 import { ImagePair } from './ImagePair'
 import { JsonPanel } from './JsonPanel'
@@ -16,62 +19,77 @@ interface Props {
   failed: Record<string, boolean>
 }
 
+const transcription = (pair: PairData, stageName: string) => {
+  const output = pair.trace.spans.find((s) => s.name === stageName)?.output
+  return typeof output === 'string' ? output : ''
+}
+
 export function Demo({ pairs, failed }: Props) {
   const { t } = useLang()
   const [activeId, setActiveId] = useState<string>(PAIR_IDS[0])
-
   const pair = pairs[activeId]
-  const { elapsedMs, finished, playing, play } = usePlayback(pair?.trace.total_latency_ms ?? 0, activeId)
+  const { elapsedMs, finished, play } = usePlayback(pair?.trace.total_latency_ms ?? 0, activeId)
   const [selectedStage, setSelectedStage] = useState<string | null>(null)
   const stage = pair?.trace.spans.find((s) => s.name === selectedStage)
 
   useEffect(() => setSelectedStage(null), [activeId])
 
-  return (
-    <section id="demo" className="mx-auto max-w-5xl px-4 py-10">
-      <h2 className="font-serif text-3xl">{t('demoTitle')}</h2>
-      <p className="mt-2 max-w-2xl text-ink/80">{t('demoLead')}</p>
+  // Redline solo de las cláusulas que marcó el Agente 2, con las transcripciones reales
+  const redlines = useMemo(
+    () =>
+      pair
+        ? buildClauseRedlines(
+            pair.result.sections_changed,
+            transcription(pair, 'parse_original_contract'),
+            transcription(pair, 'parse_amendment_contract'),
+          )
+        : [],
+    [pair],
+  )
 
-      <div className="mt-6">
-        <PairTabs pairs={pairs} activeId={activeId} onSelect={setActiveId} />
-      </div>
-
-      {failed[activeId] && <p className="mt-6 rounded border border-line bg-white p-4">{t('pairLoadError')}</p>}
-      {!failed[activeId] && !pair && <p className="mt-6 text-muted">{t('loading')}</p>}
-
+  const margin = (
+    <div className="space-y-6 md:sticky md:top-16">
       {pair && (
-        <div className="mt-6 space-y-8">
-          <ImagePair pair={pair} />
-          <div className="rounded border border-line bg-white p-5">
+        <Stepper spans={pair.trace.spans} elapsedMs={elapsedMs} finished={finished} onSelect={setSelectedStage} />
+      )}
+      <MarginNote title={t('howToRead')}>{t('howToReadBody')}</MarginNote>
+    </div>
+  )
+
+  return (
+    <Section number="02" name={t('secDemo')} margin={margin}>
+      <div id="demo" className="space-y-6">
+        <h2 className="font-serif text-4xl leading-none tracking-tight">{t('demoHeading')}</h2>
+        <PairTabs pairs={pairs} activeId={activeId} onSelect={setActiveId} />
+
+        {failed[activeId] && <p className="border border-red p-4 text-sm">{t('pairLoadError')}</p>}
+        {!failed[activeId] && !pair && <p className="font-mono text-xs text-muted">{t('loading')}</p>}
+
+        {pair && (
+          <>
+            <ImagePair pair={pair} />
             <button
               onClick={play}
-              className="rounded bg-accent px-4 py-2 font-medium text-white hover:bg-accent/90"
+              className="bg-ink px-4 py-2.5 font-mono text-sm text-paper transition-colors hover:bg-red"
             >
-              ▶ {playing ? t('restart') : t('analyze')}
+              ▶ {t('analyzePair')}
             </button>
-            <div className="mt-4">
-              <Stepper
-                spans={pair.trace.spans}
-                elapsedMs={elapsedMs}
-                finished={finished}
-                onSelect={setSelectedStage}
-              />
-            </div>
-          </div>
 
-          {stage && <StageDetail stage={stage} onClose={() => setSelectedStage(null)} />}
-
-          {finished && (
-            <>
-              <div className="grid gap-6 lg:grid-cols-2">
-                <JsonPanel result={pair.result} />
-                <TraceWaterfall trace={pair.trace} selected={selectedStage} onSelect={setSelectedStage} />
+            {finished && (
+              <div className="space-y-8 pt-2">
+                {redlines.map((redline) => <ClauseSheet key={redline.section} redline={redline} />)}
+                <ExpectedVsDetected pair={pair} />
+                <div className="grid gap-8 lg:grid-cols-2">
+                  <JsonPanel result={pair.result} />
+                  <TraceWaterfall trace={pair.trace} selected={selectedStage} onSelect={setSelectedStage} />
+                </div>
               </div>
-              <ExpectedVsDetected pair={pair} />
-            </>
-          )}
-        </div>
-      )}
-    </section>
+            )}
+
+            {stage && <StageDetail stage={stage} onClose={() => setSelectedStage(null)} />}
+          </>
+        )}
+      </div>
+    </Section>
   )
 }

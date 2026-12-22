@@ -8,58 +8,62 @@ interface Props {
   onSelect: (stageName: string) => void
 }
 
-/** Cascada de la traza: una barra por etapa, ubicada según sus tiempos reales. */
+/** Anexo B: una regla con una barra por etapa, ubicada según sus tiempos reales. */
 export function TraceWaterfall({ trace, selected, onSelect }: Props) {
   const { lang, t } = useLang()
   const total = trace.total_latency_ms || 1
 
   return (
-    <div className="rounded border border-line bg-white p-4">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="text-xs tracking-widest text-muted uppercase">{t('traceTitle')} · contract-analysis</h3>
-        <p data-testid="trace-totals" className="text-sm">
-          {formatMs(trace.total_latency_ms, lang)} · {formatTokens(trace.total_tokens, lang)} tokens
-        </p>
-      </div>
-      <ul className="space-y-2">
-        {trace.spans.map((stage) => {
-          const left = (stage.start_ms / total) * 100
-          const width = Math.max(((stage.end_ms - stage.start_ms) / total) * 100, 1)
-          return (
-            <li key={stage.name}>
-              <button
-                data-testid="trace-bar"
-                onClick={() => onSelect(stage.name)}
-                aria-pressed={selected === stage.name}
-                className={`w-full rounded p-2 text-left hover:bg-paper ${selected === stage.name ? 'bg-paper' : ''}`}
-              >
-                <div className="flex flex-wrap justify-between gap-x-3 font-mono text-xs">
-                  <span>{stage.name}</span>
-                  <span className="text-muted">
+    <div className="min-w-0">
+      <h3 className="mb-2 font-mono text-[11px] tracking-[0.12em] text-muted">{t('annexB')}</h3>
+      <div className="border-t border-ink pt-1">
+        <ul>
+          {trace.spans.map((stage) => {
+            const left = (stage.start_ms / total) * 100
+            const width = Math.max(((stage.end_ms - stage.start_ms) / total) * 100, 1)
+            const active = selected === stage.name
+            return (
+              <li key={stage.name}>
+                <button
+                  data-testid="trace-bar"
+                  onClick={() => onSelect(stage.name)}
+                  aria-pressed={active}
+                  className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-2 text-left font-mono text-[11px] hover:bg-white sm:grid-cols-[150px_minmax(0,1fr)_auto]"
+                >
+                  <span className={`truncate ${active ? 'text-red' : ''}`}>{stage.name}</span>
+                  <span className="relative col-span-2 h-2 border-b border-dotted border-muted/50 sm:col-span-1 sm:row-start-1 sm:col-start-2">
+                    <span
+                      className={`absolute top-0 h-2 ${active ? 'bg-red' : 'bg-ink'}`}
+                      style={{ left: `${left}%`, width: `${width}%` }}
+                    />
+                  </span>
+                  <span className="row-start-1 text-right text-muted sm:col-start-3">
                     {formatMs(stage.end_ms - stage.start_ms, lang)} · {formatTokens(stage.tokens.total, lang)} tok
                   </span>
-                </div>
-                <div className="relative mt-1 h-2 rounded bg-line/50">
-                  <div
-                    className="absolute h-2 rounded bg-accent"
-                    style={{ left: `${left}%`, width: `${width}%` }}
-                  />
-                </div>
-              </button>
-            </li>
-          )
-        })}
-      </ul>
-      {trace.public_url && (
-        <a
-          href={trace.public_url}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-4 inline-block text-sm text-accent underline underline-offset-4"
-        >
-          {t('viewOriginalTrace')} ↗
-        </a>
-      )}
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+        <div className="mt-1 flex justify-between font-mono text-[10px] text-muted sm:ml-[162px]">
+          <span>0</span>
+          <span>{formatMs(total / 2, lang)}</span>
+          <span>{formatMs(total, lang)}</span>
+        </div>
+        <p data-testid="trace-totals" className="mt-3 border-t border-rule pt-2 font-mono text-xs">
+          contract-analysis · {formatMs(trace.total_latency_ms, lang)} · {formatTokens(trace.total_tokens, lang)} tokens
+        </p>
+        {trace.public_url && (
+          <a
+            href={trace.public_url}
+            target="_blank"
+            rel="noreferrer"
+            className="mt-2 inline-block font-mono text-xs underline underline-offset-4 hover:text-red"
+          >
+            {t('viewOriginalTrace')} ↗
+          </a>
+        )}
+      </div>
     </div>
   )
 }

@@ -8,10 +8,11 @@ interface Props {
   onSelect: (id: string) => void
 }
 
+/** El índice de los 4 pares, como la tabla de contenidos de un expediente. */
 export function PairTabs({ pairs, activeId, onSelect }: Props) {
   const { lang, t } = useLang()
   return (
-    <div role="tablist" className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+    <div role="tablist" className="grid grid-cols-2 border-t border-l border-ink md:grid-cols-4">
       {PAIR_IDS.map((id, index) => {
         const pair = pairs[id]
         const active = id === activeId
@@ -21,15 +22,15 @@ export function PairTabs({ pairs, activeId, onSelect }: Props) {
             role="tab"
             aria-selected={active}
             onClick={() => onSelect(id)}
-            className={`rounded border px-3 py-2 text-left text-sm transition ${
-              active ? 'border-accent bg-white shadow-sm' : 'border-line hover:bg-white/60'
+            className={`border-r border-b border-ink px-3 py-2.5 text-left text-sm transition-colors ${
+              active ? 'bg-ink text-paper' : 'hover:bg-white'
             }`}
           >
-            <span className="block text-xs text-muted">
+            <span className={`block font-mono text-[11px] ${active ? 'text-paper/60' : 'text-muted'}`}>
               {t('pairLabel')} {index + 1}
               {pair && ` · ${pair.complexity === 'simple' ? t('simple') : t('complex')}`}
             </span>
-            <span className="font-medium">{pair ? pair.title[lang] : '…'}</span>
+            {pair ? pair.title[lang] : '…'}
           </button>
         )
       })}
