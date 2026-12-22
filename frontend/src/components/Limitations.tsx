@@ -1,11 +1,14 @@
 import { useLang } from '../i18n'
+import { Section } from './Section'
 
 export function Limitations() {
   const { t } = useLang()
   return (
-    <section data-testid="limitations" className="mx-auto max-w-5xl px-4 py-10">
-      <h2 className="font-serif text-3xl">{t('limitationsTitle')}</h2>
-      <p className="mt-4 max-w-3xl whitespace-pre-line text-ink/80">{t('limitationsBody')}</p>
-    </section>
+    <Section number="05" name={t('secCaveats')}>
+      <div data-testid="limitations">
+        <h2 className="font-serif text-4xl leading-none tracking-tight">{t('limitationsTitle')}</h2>
+        <p className="mt-5 max-w-2xl leading-relaxed whitespace-pre-line text-ink/80">{t('limitationsBody')}</p>
+      </div>
+    </Section>
   )
 }

@@ -4,25 +4,29 @@ import App from '../App'
 import { setBrowserLanguage, stubFetch } from './helpers'
 
 describe('Static sections', () => {
-  it('draws the architecture with both agents in the active language', () => {
+  it('lists the architecture as numbered clauses in the active language', () => {
     setBrowserLanguage('es-AR')
     stubFetch()
     render(<App />)
     const diagram = screen.getByTestId('architecture')
-    expect(within(diagram).getAllByRole("button", { name: /Agente 1/ })).toHaveLength(1)
-    expect(within(diagram).getAllByRole("button", { name: /Agente 2/ })).toHaveLength(1)
+    expect(within(diagram).getByText('3.3')).toBeInTheDocument()
+    expect(within(diagram).getByText('Agente 1 · Analista Senior')).toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'EN' }))
-    expect(within(diagram).getAllByRole("button", { name: /Agent 1/ })).toHaveLength(1)
-    expect(within(diagram).getAllByRole("button", { name: /Agent 2/ })).toHaveLength(1)
+    expect(within(diagram).getByText('Agent 1 · Senior Analyst')).toBeInTheDocument()
   })
 
-  it('lists the 10 technical decisions from the README', () => {
+  it('writes the 10 technical decisions as whereas clauses', () => {
+    setBrowserLanguage('es-AR')
     stubFetch()
     render(<App />)
-    expect(within(screen.getByTestId('decisions')).getAllByRole('listitem')).toHaveLength(10)
+    const items = within(screen.getByTestId('decisions')).getAllByRole('listitem')
+    expect(items).toHaveLength(10)
+    expect(items[0].textContent).toMatch(/^Considerando que/)
+    fireEvent.click(screen.getByRole('button', { name: 'EN' }))
+    expect(within(screen.getByTestId('decisions')).getAllByRole('listitem')[0].textContent).toMatch(/^Whereas/)
   })
 
-  it('has a limitations section', () => {
+  it('has a caveats section', () => {
     stubFetch()
     render(<App />)
     expect(screen.getByTestId('limitations')).toBeInTheDocument()

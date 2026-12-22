@@ -1,18 +1,18 @@
-import { useState } from 'react'
 import { useLang } from '../i18n'
 import type { Lang } from '../types'
+import { MarginNote, Section } from './Section'
 
-interface Node {
-  id: string
+interface Clause {
+  number: string
   label: Record<Lang, string>
   detail: Record<Lang, string>
   file: string
 }
 
-// Mismo flujo que el diagrama del README
-const NODES: Node[] = [
+// Mismo flujo que el diagrama del README, escrito como cláusulas numeradas
+const CLAUSES: Clause[] = [
   {
-    id: 'validate',
+    number: '3.1',
     label: { es: 'Validación de imágenes', en: 'Image validation' },
     detail: {
       es: 'Revisa que las dos imágenes existan y sean PNG o JPEG reales antes de la primera llamada paga a la API.',
@@ -21,8 +21,8 @@ const NODES: Node[] = [
     file: 'src/image_parser.py · validate_image',
   },
   {
-    id: 'parse',
-    label: { es: 'Parsing con GPT-4o Vision ×2', en: 'GPT-4o Vision parsing ×2' },
+    number: '3.2',
+    label: { es: 'Transcripción con GPT-4o Vision', en: 'Transcription with GPT-4o Vision' },
     detail: {
       es: 'Codifica cada imagen en base64 y la transcribe fielmente, respetando cláusulas y secciones.',
       en: 'Encodes each image in base64 and transcribes it faithfully, keeping clauses and sections.',
@@ -30,25 +30,25 @@ const NODES: Node[] = [
     file: 'src/image_parser.py · parse_contract_image',
   },
   {
-    id: 'agent1',
+    number: '3.3',
     label: { es: 'Agente 1 · Analista Senior', en: 'Agent 1 · Senior Analyst' },
     detail: {
-      es: 'Recibe los dos textos y arma un mapa que empareja las secciones y señala dónde mirar. No identifica cambios.',
-      en: 'Receives both texts and builds a map that pairs sections and flags where to look. It does not identify changes.',
+      es: 'Recibe los dos textos y arma un mapa que empareja las secciones y señala dónde mirar. No decide qué cambió.',
+      en: 'Receives both texts and builds a map that pairs sections and flags where to look. It does not decide what changed.',
     },
     file: 'src/agents/contextualization_agent.py',
   },
   {
-    id: 'agent2',
+    number: '3.4',
     label: { es: 'Agente 2 · Auditor', en: 'Agent 2 · Auditor' },
     detail: {
-      es: 'Recibe el mapa (el índice) y los dos textos (la evidencia) y extrae adiciones, eliminaciones y modificaciones.',
-      en: 'Receives the map (the index) and both texts (the evidence) and extracts additions, removals and modifications.',
+      es: 'Con el mapa (el índice) y los dos textos (la evidencia), extrae adiciones, eliminaciones y modificaciones.',
+      en: 'With the map (the index) and both texts (the evidence), it extracts additions, removals and modifications.',
     },
     file: 'src/agents/extraction_agent.py',
   },
   {
-    id: 'output',
+    number: '3.5',
     label: { es: 'ContractChangeOutput', en: 'ContractChangeOutput' },
     detail: {
       es: 'JSON validado con Pydantic mediante structured output: secciones, temas y resumen del cambio.',
@@ -60,46 +60,28 @@ const NODES: Node[] = [
 
 export function Architecture() {
   const { lang, t } = useLang()
-  const [active, setActive] = useState('agent1')
-  const activeNode = NODES.find((n) => n.id === active)!
-
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
-      <h2 className="font-serif text-3xl">{t('architectureTitle')}</h2>
-      <div data-testid="architecture" className="mt-6 grid gap-6 md:grid-cols-[1fr_1fr]">
-        <div>
-          <div className="mb-2 grid grid-cols-2 gap-2 text-center text-xs text-muted">
-            <span className="rounded border border-dashed border-line p-2">{t('original')}</span>
-            <span className="rounded border border-dashed border-line p-2">{t('amendment')}</span>
-          </div>
-          <ol className="space-y-2">
-            {NODES.map((node, i) => (
-              <li key={node.id}>
-                {i > 0 && <div className="text-center text-muted" aria-hidden>↓</div>}
-                <button
-                  onMouseEnter={() => setActive(node.id)}
-                  onFocus={() => setActive(node.id)}
-                  onClick={() => setActive(node.id)}
-                  aria-pressed={active === node.id}
-                  className={`w-full rounded border p-3 text-left transition ${
-                    active === node.id ? 'border-accent bg-white shadow-sm' : 'border-line bg-white/60'
-                  }`}
-                >
-                  {node.label[lang]}
-                </button>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-3 rounded border border-dashed border-line p-2 text-center text-xs text-muted">
-            {t('architectureLangfuse')}
-          </p>
-        </div>
-        <div className="self-start rounded border border-line bg-white p-5 md:sticky md:top-20">
-          <h3 className="font-serif text-xl">{activeNode.label[lang]}</h3>
-          <p className="mt-2 text-ink/80">{activeNode.detail[lang]}</p>
-          <p className="mt-4 font-mono text-xs text-muted">{activeNode.file}</p>
-        </div>
-      </div>
-    </section>
+    <Section
+      number="03"
+      name={t('secArchitecture')}
+      margin={<MarginNote title={t('observabilityTitle')}>{t('architectureLangfuse')}</MarginNote>}
+    >
+      <h2 className="font-serif text-4xl leading-none tracking-tight">{t('architectureTitle')}</h2>
+      <ol data-testid="architecture" className="mt-6 border-b border-rule">
+        {CLAUSES.map((clause) => (
+          <li
+            key={clause.number}
+            className="grid grid-cols-[44px_minmax(0,1fr)] gap-3 border-t border-rule py-4 transition-colors hover:bg-white"
+          >
+            <span className="pt-1.5 font-mono text-[13px] text-red">{clause.number}</span>
+            <div>
+              <h3 className="font-serif text-[22px] leading-tight">{clause.label[lang]}</h3>
+              <p className="mt-1 text-sm text-ink/75">{clause.detail[lang]}</p>
+              <code className="mt-1 block font-mono text-[11px] text-muted">{clause.file}</code>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </Section>
   )
 }

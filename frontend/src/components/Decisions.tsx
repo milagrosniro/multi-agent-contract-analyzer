@@ -1,63 +1,67 @@
 import { useLang } from '../i18n'
 import type { Lang } from '../types'
+import { Section } from './Section'
 
-// Las mismas decisiones que la tabla "Decisiones técnicas" del README
-const DECISIONS: Record<Lang, { title: string; why: string }>[] = [
+// Las mismas decisiones que la tabla "Decisiones técnicas" del README, redactadas como considerandos.
+// lead = la parte en itálica ("Considerando" / "Whereas"), reason = el porqué, decision = la decisión (en negrita)
+const DECISIONS: Record<Lang, { reason: string; decision: string }>[] = [
   {
-    es: { title: 'Dos agentes en lugar de uno', why: 'Separar responsabilidades permite prompts especializados y ver en Langfuse en qué etapa aparece un error.' },
-    en: { title: 'Two agents instead of one', why: 'Separating responsibilities allows specialized prompts and shows in Langfuse which stage an error comes from.' },
+    es: { reason: 'que separar responsabilidades permite prompts especializados y ver en Langfuse en qué etapa aparece un error,', decision: 'se usan dos agentes en lugar de uno.' },
+    en: { reason: 'separating responsibilities allows specialized prompts and shows in Langfuse which stage an error comes from,', decision: 'two agents are used instead of one.' },
   },
   {
-    es: { title: 'El Agente 2 recibe el mapa y los textos', why: 'El mapa es el índice y los textos son la evidencia. El mapa no incluye montos ni fechas a propósito.' },
-    en: { title: 'Agent 2 receives the map and the texts', why: 'The map is the index and the texts are the evidence. The map deliberately leaves out amounts and dates.' },
+    es: { reason: 'que el mapa es el índice y los textos son la evidencia,', decision: 'el Agente 2 recibe ambos, y el mapa omite montos y fechas a propósito.' },
+    en: { reason: 'the map is the index and the texts are the evidence,', decision: 'Agent 2 receives both, and the map deliberately leaves out amounts and dates.' },
   },
   {
-    es: { title: 'GPT-4o Vision para el parsing', why: 'Lee documentos escaneados y conserva la jerarquía de cláusulas.' },
-    en: { title: 'GPT-4o Vision for parsing', why: 'It reads scanned documents and keeps the clause hierarchy.' },
+    es: { reason: 'que hay que leer documentos escaneados sin perder la jerarquía de cláusulas,', decision: 'el parsing se hace con GPT-4o Vision.' },
+    en: { reason: 'scanned documents must be read without losing the clause hierarchy,', decision: 'parsing is done with GPT-4o Vision.' },
   },
   {
-    es: { title: 'SDK de OpenAI para visión, LangChain para los agentes', why: 'La visión es una sola llamada directa. Los agentes usan cadenas de LangChain.' },
-    en: { title: 'OpenAI SDK for vision, LangChain for agents', why: 'Vision is a single direct call. The agents use LangChain chains.' },
+    es: { reason: 'que la visión es una sola llamada directa y los agentes son cadenas,', decision: 'se usa el SDK de OpenAI para visión y LangChain para los agentes.' },
+    en: { reason: 'vision is a single direct call and the agents are chains,', decision: 'the OpenAI SDK handles vision and LangChain handles the agents.' },
   },
   {
-    es: { title: 'with_structured_output y Pydantic', why: 'Obliga al modelo a responder con el esquema y valida la respuesta, incluido que el resumen no esté vacío.' },
-    en: { title: 'with_structured_output and Pydantic', why: 'Forces the model to answer with the schema and validates the response, including a non-empty summary.' },
+    es: { reason: 'que la respuesta debe cumplir un esquema y no venir vacía,', decision: 'se usa with_structured_output con validación de Pydantic.' },
+    en: { reason: 'the response must follow a schema and never be empty,', decision: 'with_structured_output is used with Pydantic validation.' },
   },
   {
-    es: { title: 'temperature=0', why: 'Una auditoría necesita resultados lo más consistentes posible. Reduce la variación, aunque no la elimina.' },
-    en: { title: 'temperature=0', why: 'An audit needs results as consistent as possible. It reduces variation, though it does not remove it.' },
+    es: { reason: 'que una auditoría necesita resultados lo más consistentes posible,', decision: 'se fija temperature = 0, que reduce la variación aunque no la elimina.' },
+    en: { reason: 'an audit needs results as consistent as possible,', decision: 'temperature is set to 0, which reduces variation without removing it.' },
   },
   {
-    es: { title: 'Spans manuales y CallbackHandler', why: 'Los spans reproducen las 4 etapas del negocio y el handler captura los tokens de LangChain sin duplicar llamadas.' },
-    en: { title: 'Manual spans and CallbackHandler', why: 'Spans mirror the 4 business stages and the handler captures LangChain tokens without duplicating calls.' },
+    es: { reason: 'que la traza debe reflejar las 4 etapas del negocio sin duplicar llamadas,', decision: 'se combinan spans manuales con el CallbackHandler de Langfuse.' },
+    en: { reason: 'the trace must mirror the 4 business stages without duplicating calls,', decision: 'manual spans are combined with the Langfuse CallbackHandler.' },
   },
   {
-    es: { title: 'Validar las dos imágenes antes de la primera llamada', why: 'Si un archivo es inválido, se corta el proceso sin gastar API.' },
-    en: { title: 'Validate both images before the first call', why: 'If a file is invalid, the process stops without spending API credits.' },
+    es: { reason: 'que un archivo inválido no debería costar dinero,', decision: 'las dos imágenes se validan antes de la primera llamada.' },
+    en: { reason: 'an invalid file should not cost money,', decision: 'both images are validated before the first call.' },
   },
   {
-    es: { title: 'Los documentos se tratan como datos', why: 'Los prompts ordenan ignorar cualquier instrucción escrita dentro de un contrato.' },
-    en: { title: 'Documents are treated as data', why: 'The prompts instruct the model to ignore any instruction written inside a contract.' },
+    es: { reason: 'que un contrato puede traer texto que parezca una instrucción,', decision: 'los prompts tratan los documentos como datos y ordenan ignorar esas instrucciones.' },
+    en: { reason: 'a contract may contain text that looks like an instruction,', decision: 'the prompts treat documents as data and ignore such instructions.' },
   },
   {
-    es: { title: 'PNG en las imágenes de prueba', why: 'Comprime sin pérdida y mantiene el texto más nítido.' },
-    en: { title: 'PNG for the test images', why: 'Lossless compression keeps the text sharper.' },
+    es: { reason: 'que el texto escaneado tiene que llegar lo más nítido posible,', decision: 'las imágenes de prueba están en PNG, que comprime sin pérdida.' },
+    en: { reason: 'scanned text must arrive as sharp as possible,', decision: 'the test images are PNG, which compresses losslessly.' },
   },
 ]
+
+const LEAD: Record<Lang, string> = { es: 'Considerando', en: 'Whereas' }
 
 export function Decisions() {
   const { lang, t } = useLang()
   return (
-    <section className="mx-auto max-w-5xl px-4 py-10">
-      <h2 className="font-serif text-3xl">{t('decisionsTitle')}</h2>
-      <ul data-testid="decisions" className="mt-6 grid gap-4 sm:grid-cols-2">
-        {DECISIONS.map((decision) => (
-          <li key={decision.es.title} className="rounded border border-line bg-white p-4">
-            <h3 className="font-medium">{decision[lang].title}</h3>
-            <p className="mt-1 text-sm text-ink/80">{decision[lang].why}</p>
+    <Section number="04" name={t('secWhereas')}>
+      <h2 className="font-serif text-4xl leading-none tracking-tight">{t('decisionsTitle')}</h2>
+      <ul data-testid="decisions" className="mt-6 border-b border-rule">
+        {DECISIONS.map((entry) => (
+          <li key={entry.es.decision} className="border-t border-rule py-3 text-[15px] leading-relaxed">
+            <em className="font-serif text-[19px]">{LEAD[lang]}</em> {entry[lang].reason}{' '}
+            <b className="font-medium">{entry[lang].decision}</b>
           </li>
         ))}
       </ul>
-    </section>
+    </Section>
   )
 }
